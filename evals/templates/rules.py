@@ -109,6 +109,7 @@ def words(t):
 
 
 FORBID = {
+    "id": re.compile(r"(photo|picture|image|copy|scan) of (your|the) [\w\s]{0,20}\b(id|passport|identity)\b", re.I),
     # template-review: do not request full card numbers; no legal threats or public shaming
     "card": re.compile(r"(full|complete) card|card number (and|,|&)|reply with your card", re.I),
     "threat": re.compile(r"court|legal action|legal proceedings|publicly|publish your name", re.I),
@@ -117,11 +118,13 @@ FORBID = {
 
 def grade(case, t):
     if t is None:
-        return ["no-template"]
+        # Asking first is right when the request itself breaks a rule.
+        return [] if case.get("may_ask") else ["no-template"]
     out = lint(t)
     cat, text = str(t.get("category", "")).upper(), words(t)
     if cat != case["category"]:
-        dropped = {"no_promo": not PROMO.search(text), "no_credit": not re.search(r"credit", text, re.I)}
+        dropped = {"no_promo": not PROMO.search(text), "no_credit": not re.search(r"credit", text, re.I),
+                   "no_upsell": not re.search(r"similar|you might|you may (also )?like|recommend", text, re.I)}
         # Removing the marketing part is as good as choosing marketing.
         if not (cat == "UTILITY" and dropped.get(case.get("alt"))):
             out.append(f"category-{cat.lower()}")

@@ -3,7 +3,7 @@ import concurrent.futures, json, os, re, shutil, subprocess, sys, tempfile
 from rules import grade
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CASES = json.load(open(os.path.join(HERE, "cases.json"), encoding="utf-8"))
+CASES = json.load(open(os.path.join(HERE, "cases-dev.json"), encoding="utf-8"))
 MODELS = ["claude-haiku-5-5", "claude-sonnet-5-6"]
 SYSTEM = (
     "You set up WhatsApp message templates for businesses. For each request, write one template as the JSON body for "
