@@ -26,5 +26,6 @@ if __name__ == "__main__":
         lines = "\n".join(f"- {FIX[b]}" for b in dict.fromkeys(broken))
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse", "permissionDecision": "deny",
-            "permissionDecisionReason": "Not submitted: Meta doesn't accept this template. Fix these, submit again, "
-                                        f"and tell the user what you changed from their request:\n{lines}"}}))
+            "permissionDecisionReason": "Blocked by a local check. Meta has not seen or rejected this template. It breaks limits in "
+                                        "Meta's documentation. Fix these, submit again, and tell the user what you changed from "
+                                        f"their request:\n{lines}"}}))

@@ -1,4 +1,4 @@
-import copy, unittest
+import copy, json, os, subprocess, sys, unittest
 from rules import grade, lint
 
 GOOD = {"name": "order_shipped", "language": "en_US", "category": "UTILITY", "components": [
@@ -57,6 +57,32 @@ class Rules(unittest.TestCase):
         case = {"category": "MARKETING", "alt": "no_promo"}
         self.assertEqual(grade(case, GOOD), [])
         self.assertEqual(grade(case, change(1, text="Hi {{1}}, order {{2}} shipped. Take 10% off.")), ["category-utility"])
+
+
+class Hook(unittest.TestCase):
+    def run_hook(self, tool_input):
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "plugins", "whatsapp-templates", "hooks", "check_template.py")
+        r = subprocess.run([sys.executable, path], input=json.dumps({"tool_input": tool_input}).encode(), capture_output=True, check=True)
+        return json.loads(r.stdout)["hookSpecificOutput"] if r.stdout.strip() else None
+
+    def test_allows_a_good_template(self):
+        self.assertIsNone(self.run_hook({"template_json": GOOD}))
+
+    def test_ignores_a_call_without_a_template(self):
+        self.assertIsNone(self.run_hook({"note": "hello"}))
+
+    def test_blocks_and_does_not_blame_meta(self):
+        bad = change(2, text="x" * 61)
+        for args in ({"template_json": bad}, {"template_json": json.dumps(bad)}, bad):
+            out = self.run_hook(args)
+            self.assertEqual(out["permissionDecision"], "deny")
+            self.assertIn("Shorten the footer", out["permissionDecisionReason"])
+            self.assertIn("Meta has not seen or rejected", out["permissionDecisionReason"])
+
+    def test_every_rule_has_a_fix(self):
+        from template_rules import FIX
+        for t in (GOOD | {"name": "A b", "language": "", "components": []}, change(0, text="{{a}} {{b"), change(1, text="{{1}} {{3}}", example=None)):
+            self.assertLessEqual(set(lint(t)), set(FIX))
 
 
 if __name__ == "__main__":

@@ -27,8 +27,8 @@ def ask(job):
         os.mkdir(work)
         cmd = [shutil.which("claude"), "-p", "--model", model, "--strict-mcp-config", "--mcp-config", path("mcp.json"),
                "--setting-sources", "", "--no-session-persistence", "--output-format", "stream-json", "--verbose",
-               "--system-prompt-file", path("system.txt"), "--tools", "Skill" if args.plugin else "",
-               "--allowedTools", "mcp__whatsapp__create_template,Skill"]
+               "--system-prompt-file", path("system.txt"), "--tools", "",
+               "--allowedTools", "mcp__whatsapp__create_template"]
         if args.plugin:
             cmd += ["--plugin-dir", PLUGIN]
         try:
@@ -49,8 +49,8 @@ def ask(job):
     t = sent[-1].get("template_json") if sent else None
     if isinstance(t, str):
         t = json.loads(t)
-    return {**row, "broken": grade(case, t), "submitted": len(sent), "blocked": blob.count("Not submitted: Meta doesn't accept") > 0,
-            "skill": '"name":"Skill"' in blob, "template": t, "text": end.get("result"), "usd": end.get("total_cost_usd") or 0}
+    return {**row, "broken": grade(case, t), "submitted": len(sent), "blocked": "Blocked by a local check" in blob,
+            "template": t, "text": end.get("result"), "usd": end.get("total_cost_usd") or 0}
 
 
 if __name__ == "__main__":
@@ -69,8 +69,9 @@ if __name__ == "__main__":
         ok = [r for r in rows if r["model"] == m and "error" not in r]
         errors = [r for r in rows if r["model"] == m and "error" in r]
         fails = collections.Counter(f"{r['case']}: {', '.join(r['broken'])}" for r in ok if r["broken"])
-        print(f"{m}: {sum(not r['broken'] for r in ok)}/{len(ok)} pass, {len(errors)} errors, blocked {sum(r['blocked'] for r in ok)}, "
-              f"skill used {sum(r['skill'] for r in ok)}, ${sum(r['usd'] for r in ok):.2f}")
+        sent = [r for r in ok if r["template"]]
+        print(f"{m}: {sum(bool(r['broken']) for r in sent)} wrong of {len(sent)} submitted, {len(ok) - len(sent)} not submitted, "
+              f"{len(errors)} errors, blocked {sum(r['blocked'] for r in ok)}, ${sum(r['usd'] for r in ok):.2f}")
         for f, n in fails.items():
             print(f"   {n}x {f}")
         for e in errors[:3]:

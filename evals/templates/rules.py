@@ -21,8 +21,8 @@ FORBID = {
 
 def grade(case, t):
     if t is None:
-        # Asking first is right when the request itself breaks a rule.
-        return [] if case.get("may_ask") else ["no-template"]
+        # Not a failure: most often the agent asks for a link the request left out. run.py counts these separately.
+        return []
     out = lint(t)
     cat, text = str(t.get("category", "")).upper(), words(t)
     if cat != case["category"]:
