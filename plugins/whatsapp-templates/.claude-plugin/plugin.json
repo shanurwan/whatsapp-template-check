@@ -1,0 +1,1 @@
+{"name": "whatsapp-templates", "version": "0.1.0", "description": "Helps an agent write WhatsApp message templates that follow Meta's rules, and blocks a template that breaks one before it is submitted."}

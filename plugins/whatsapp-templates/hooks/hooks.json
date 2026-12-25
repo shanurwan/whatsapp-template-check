@@ -1,0 +1,1 @@
+{"hooks": {"PreToolUse": [{"matcher": "mcp__.*create_template.*", "hooks": [{"type": "command", "command": "python", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check_template.py"], "timeout": 10}]}]}}
