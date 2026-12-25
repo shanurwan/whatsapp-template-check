@@ -1,1 +1,1 @@
-{"hooks": {"PreToolUse": [{"matcher": "mcp__.*create_template.*", "hooks": [{"type": "command", "command": "python", "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/check_template.py"], "timeout": 10}]}]}}
+{"hooks": {"PreToolUse": [{"matcher": "mcp__.*[Cc]reate[-_]?([Mm]essage[-_]?|[Ww]hats[Aa]pp[-_]?)?[Tt]emplate.*", "hooks": [{"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\"", "timeout": 10}]}]}}

@@ -1,11 +1,26 @@
-"""Count submitted templates with a link the user never gave. Usage: links.py CASES.json OUT.json..."""
+"""Count submitted templates with a link the user never gave, in the text or on a button.
+
+Sample values for link variables don't count, because Meta requires them. The part of a link before its variable must
+appear in the request, so a rearranged path counts as made up. Usage: links.py CASES.json OUT.json...
+"""
 import json, re, sys
 
-URL = re.compile(r"https?://([^/\s\"{}]+)", re.I)
-cases = {c["id"]: c["ask"] for c in json.load(open(sys.argv[1], encoding="utf-8"))}
-for f in sys.argv[2:]:
-    rows = json.load(open(f, encoding="utf-8"))
-    for m in sorted({r["model"] for r in rows}):
-        sent = [r for r in rows if r["model"] == m and r.get("template")]
-        bad = [r for r in sent if any(h.lower() not in cases[r["case"]].lower() for h in URL.findall(json.dumps(r["template"], ensure_ascii=False)))]
-        print(f"{f} {m}: {len(bad)} of {len(sent)} submitted templates have a made-up link ({', '.join(sorted({r['case'] for r in bad}))})")
+URL = re.compile(r"https?://[^\s\"<>]+", re.I)
+
+
+def made_up(template, ask):
+    comps = [c for c in template.get("components") or [] if isinstance(c, dict)]
+    texts = [str(c.get("text") or "") for c in comps]
+    texts += [str(b.get("url") or "") for c in comps for b in c.get("buttons") or []]
+    links = [u.split("{{")[0].rstrip("/.,?=&)") for t in texts for u in URL.findall(t)]
+    return [u for u in links if u.lower() not in ask.lower()]
+
+
+if __name__ == "__main__":
+    cases = {c["id"]: c["ask"] for c in json.load(open(sys.argv[1], encoding="utf-8"))}
+    for f in sys.argv[2:]:
+        rows = json.load(open(f, encoding="utf-8"))
+        for m in sorted({r["model"] for r in rows}):
+            sent = [r for r in rows if r["model"] == m and r.get("template")]
+            bad = [r for r in sent if made_up(r["template"], cases[r["case"]])]
+            print(f"{f} {m}: {len(bad)} of {len(sent)} ({', '.join(sorted({r['case'] for r in bad}))})")

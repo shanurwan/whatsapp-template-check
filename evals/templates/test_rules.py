@@ -40,9 +40,31 @@ class Rules(unittest.TestCase):
             ("buttons-url", change(3, buttons=[U, U, U])),
             ("buttons-grouping", change(3, buttons=[Q, U, Q])),
             ("button-text-length", change(3, buttons=[{**Q, "text": "x" * 41}])),
+            ("button-text-missing", change(3, buttons=[{"type": "QUICK_REPLY"}])),
+            ("button-url-length", change(3, buttons=[{**U, "url": "https://x.example/" + "x" * 2000}])),
+            ("copy-code-length", change(3, buttons=[{"type": "COPY_CODE", "example": "x" * 21}])),
+            ("otp-outside-authentication", change(3, buttons=[{"type": "OTP", "otp_type": "COPY_CODE"}])),
+            ("header-sample", change(0, format="IMAGE", text=None, example=None)),
+            ("header-text-missing", change(0, text="", example=None)),
+            ("body-braces", change(1, text="Hi {1}, ok", example=None)),
+            ("category", {**GOOD, "category": "PROMO"}),
         ]:
             with self.subTest(want):
                 self.assertEqual(lint(t), [want])
+
+    def test_forms_meta_also_documents(self):
+        one = "Hi {{1}}, thank you."
+        named = {**change(1, text="Hi {{first_name}}, thank you.", example={"body_text": [["Ana"]]}), "parameter_format": "NAMED"}
+        for name, t in {
+            "string for one variable": change(1, text=one, example={"body_text": "Pablo"}),
+            "two sample rows": change(1, text=one, example={"body_text": [["Ana"], ["Bo"]]}),
+            "variable used twice": change(1, text="Hi {{1}}, bye {{1}}!", example={"body_text": [["Ana", "Ana"]]}),
+            "plain values for named variables": named,
+            "catalog footer variable": {**GOOD, "components": [GOOD["components"][1], {"type": "FOOTER", "text": "Ends {{1}} soon"}, {"type": "BUTTONS", "buttons": [{"type": "CATALOG", "text": "View catalog"}]}]},
+            "location header": change(0, format="LOCATION", text=None, example=None),
+        }.items():
+            with self.subTest(name):
+                self.assertEqual(lint(t), [])
 
     def test_valid_groupings(self):
         for b in ([Q, Q, U], [U, U, Q], [Q, Q]):
@@ -62,7 +84,8 @@ class Rules(unittest.TestCase):
 class Hook(unittest.TestCase):
     def run_hook(self, tool_input):
         path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "plugins", "whatsapp-templates", "hooks", "check_template.py")
-        r = subprocess.run([sys.executable, path], input=json.dumps({"tool_input": tool_input}).encode(), capture_output=True, check=True)
+        data = tool_input if isinstance(tool_input, bytes) else json.dumps({"tool_input": tool_input}).encode()
+        r = subprocess.run([sys.executable, path], input=data, capture_output=True, check=True, timeout=5)
         return json.loads(r.stdout)["hookSpecificOutput"] if r.stdout.strip() else None
 
     def test_allows_a_good_template(self):
@@ -78,6 +101,25 @@ class Hook(unittest.TestCase):
             self.assertEqual(out["permissionDecision"], "deny")
             self.assertIn("Shorten the footer", out["permissionDecisionReason"])
             self.assertIn("Meta has not seen or rejected", out["permissionDecisionReason"])
+
+    def test_malformed_templates_are_denied_not_skipped(self):
+        c = GOOD["components"]
+        for name, bad in {
+            "example list": change(1, example=["Ana"]), "example string": change(1, example="Ana"),
+            "null component": {**GOOD, "components": [None]}, "components object": {**GOOD, "components": {"type": "BODY"}},
+            "components text": {**GOOD, "components": "hello"}, "button strings": change(3, buttons=["Yes"]),
+            "null button": change(3, buttons=[None]), "buttons object": change(3, buttons={"type": "URL"}),
+            "odd digit": change(1, text="Hi {{\u00b2}} ok"), "long spaces": change(1, text="Hi {{" + " " * 20000),
+        }.items():
+            with self.subTest(name):
+                self.assertEqual(self.run_hook({"template_json": bad})["permissionDecision"], "deny")
+        self.assertEqual(self.run_hook(b"not json")["permissionDecision"], "deny")
+        self.assertIsNone(self.run_hook({**GOOD, "components": json.dumps(c)}))
+
+    def test_finds_a_wrapped_template(self):
+        bad = change(2, text="x" * 61)
+        for args in ({"request": {"template": bad}}, {"templates": [GOOD, bad]}, {"body": json.dumps({"template": json.dumps(bad)})}, json.dumps(bad), [bad]):
+            self.assertEqual(self.run_hook(args)["permissionDecision"], "deny")
 
     def test_every_rule_has_a_fix(self):
         from template_rules import FIX

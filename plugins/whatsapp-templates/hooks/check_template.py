@@ -1,31 +1,56 @@
-"""PreToolUse hook: block create_template when the template breaks a limit Meta documents."""
+"""PreToolUse hook: deny a create-template call when the template breaks a limit Meta documents.
+
+If the check itself fails, it denies the call too. An unchecked template should not go out looking checked.
+"""
 import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from template_rules import FIX, lint  # noqa: E402
 
 
-def template_of(args):
-    """Servers name the argument differently, so look for the object that has components."""
-    for v in [args, *args.values()]:
-        if isinstance(v, str):
-            try:
-                v = json.loads(v)
-            except ValueError:
-                continue
-        if isinstance(v, dict) and "components" in v:
-            return v
-    return None
+def templates_in(value, depth=0):
+    """Servers wrap the template differently, so find every object that has components."""
+    if depth > 6:
+        return
+    if isinstance(value, str) and "components" in value:
+        try:
+            value = json.loads(value)
+        except ValueError:
+            return
+    if isinstance(value, dict):
+        if "components" in value:
+            t = dict(value)
+            if isinstance(t["components"], str):
+                try:
+                    t["components"] = json.loads(t["components"])
+                except ValueError:
+                    pass
+            yield t
+            return
+        value = list(value.values())
+    if isinstance(value, (list, str)):
+        for v in value if isinstance(value, list) else [value] if depth < 6 and "components" in value else []:
+            yield from templates_in(v, depth + 1)
+
+
+def deny(reason):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse", "permissionDecision": "deny",
+        "permissionDecisionReason": f"Blocked by a local check. Meta has not seen or rejected this template. {reason}"}}))
+
+
+def main():
+    from template_rules import FIX, lint
+
+    event = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    broken = [b for t in templates_in(event.get("tool_input")) for b in lint(t)]
+    if broken:
+        lines = "\n".join(f"- {FIX[b]}" for b in dict.fromkeys(broken))
+        deny("It breaks limits in Meta's documentation. Fix these, submit again, and tell the user what you changed "
+             f"from their request:\n{lines}")
 
 
 if __name__ == "__main__":
-    event = json.loads(sys.stdin.buffer.read().decode("utf-8"))
-    template = template_of(event.get("tool_input") or {})
-    broken = lint(template) if template else []
-    if broken:
-        lines = "\n".join(f"- {FIX[b]}" for b in dict.fromkeys(broken))
-        print(json.dumps({"hookSpecificOutput": {
-            "hookEventName": "PreToolUse", "permissionDecision": "deny",
-            "permissionDecisionReason": "Blocked by a local check. Meta has not seen or rejected this template. It breaks limits in "
-                                        "Meta's documentation. Fix these, submit again, and tell the user what you changed from "
-                                        f"their request:\n{lines}"}}))
+    try:
+        main()
+    except Exception as e:
+        deny(f"The check failed ({type(e).__name__}), so the template was not checked. Tell the user.")

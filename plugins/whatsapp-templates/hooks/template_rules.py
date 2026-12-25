@@ -1,17 +1,34 @@
 """Template rules that code can decide. Every rule cites the Meta page it comes from (read 25 Dec 2026)."""
 import re
 
-VAR = re.compile(r"\{\{\s*([^{}]*?)\s*\}\}")
+VAR = re.compile(r"\{\{([^{}]*)\}\}")
 EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF]")
+
+
+def variables(text):
+    return [v.strip() for v in VAR.findall(text)]
+
+
+def readable(t):
+    """True when the parts lint() walks have the types Meta's API uses."""
+    comps = t.get("components")
+    if not isinstance(comps, list) or not all(isinstance(c, dict) for c in comps):
+        return False
+    buttons = [c.get("buttons") for c in comps if c.get("buttons") is not None]
+    return all(isinstance(b, list) and all(isinstance(x, dict) for x in b) for b in buttons)
 
 
 def lint(t):
     """Return the list of broken rules for one template-creation payload."""
+    if not readable(t):
+        return ["unreadable"]
     out = []
     comps = {}
     for c in t.get("components") or []:
         comps.setdefault(str(c.get("type", "")).upper(), []).append(c)
     cat = str(t.get("category", "")).upper()
+    if cat not in ("MARKETING", "UTILITY", "AUTHENTICATION"):
+        out.append("category")
     # overview: names are lowercase alphanumeric and underscores
     if not re.fullmatch(r"[a-z0-9_]{1,512}", str(t.get("name", ""))):
         out.append("name")
@@ -38,9 +55,14 @@ def lint(t):
             out.append("auth-no-otp-button")
         if any(str(b.get("type", "")).upper() == "URL" for b in buttons):
             out.append("auth-url")
+        if header.get("format") and str(header["format"]).upper() != "TEXT":
+            out.append("auth-media")
+        minutes = footer.get("code_expiration_minutes")
+        if isinstance(minutes, int) and not 1 <= minutes <= 90:
+            out.append("auth-expiry")
         return out
 
-    if not btext:
+    if not btext.strip():
         out.append("body-text-missing")
     if len(btext) > 1024:
         out.append("body-length")
@@ -48,10 +70,16 @@ def lint(t):
         out.append("header-length")
     if len(ftext) > 60:
         out.append("footer-length")
-    if VAR.search(ftext):
+    # components says footers take no variables; the catalog template page says they do
+    if VAR.search(ftext) and "CATALOG" not in [str(b.get("type", "")).upper() for b in buttons]:
         out.append("footer-variable")
     if len(VAR.findall(htext)) > 1:
         out.append("header-variables")
+    form = str(header.get("format") or "TEXT").upper()
+    if header and form == "TEXT" and not htext.strip():
+        out.append("header-text-missing")
+    if form in ("IMAGE", "VIDEO", "GIF", "DOCUMENT") and not header.get("example"):
+        out.append("header-sample")
     # template-review: a template cannot start or end with a parameter
     if re.match(r"\s*\{\{", btext):
         out.append("body-starts-with-variable")
@@ -59,27 +87,29 @@ def lint(t):
         out.append("body-ends-with-variable")
     for where, c, key in (("body", body, "body_text"), ("header", header, "header_text")):
         text = str(c.get("text") or "")
-        names = VAR.findall(text)
-        if text.count("{{") != len(names) or text.count("}}") != len(names):
+        names = variables(text)
+        if text.count("{{") != len(names) or text.count("}}") != len(names) or re.search(r"(?<!\{)\{\d+\}(?!\})", text):
             out.append(f"{where}-braces")
         if not names:
             continue
         uniq = list(dict.fromkeys(names))
-        ex = c.get("example") or {}
-        if all(n.isdigit() for n in names):
-            # template-review: parameters must be sequential
-            if [int(n) for n in uniq] != list(range(1, len(uniq) + 1)):
-                out.append(f"{where}-sequence")
-            v = ex.get(key)
-            if isinstance(v, list) and len(v) == 1 and isinstance(v[0], list):
-                v = v[0]
-        else:
+        ex = c.get("example")
+        ex = ex if isinstance(ex, dict) else {}
+        named = not all(n.isdecimal() for n in names)
+        if named:
             if not all(re.fullmatch(r"[a-z_][a-z0-9_]*", n) for n in uniq):
                 out.append(f"{where}-variable-name")
             if str(t.get("parameter_format", "")).upper() != "NAMED":
                 out.append("parameter-format-missing")
-            v = ex.get(f"{key}_named_params")
-        if not isinstance(v, list) or len(v) != len(uniq):
+        # template-review: parameters must be sequential
+        elif [int(n) for n in uniq] != list(range(1, len(uniq) + 1)):
+            out.append(f"{where}-sequence")
+        # Some servers take plain values for named variables too, so accept either key.
+        v = (ex.get(f"{key}_named_params") if named else None) or ex.get(key)
+        rows = v if isinstance(v, list) and v and all(isinstance(r, list) for r in v) else [v]
+        # The carousel pages show a plain string for a single variable.
+        rows = [[r] if isinstance(r, str) else r for r in rows]
+        if not all(isinstance(r, list) and len(r) in (len(uniq), len(names)) for r in rows):
             out.append(f"{where}-example")
 
     kinds = [str(b.get("type", "")).upper() for b in buttons]
@@ -94,7 +124,17 @@ def lint(t):
         out.append("buttons-grouping")
     if any(len(str(b.get("text") or "")) > 40 for b in buttons):
         out.append("button-text-length")
+    if any(k in ("QUICK_REPLY", "URL", "PHONE_NUMBER") and not str(b.get("text") or "").strip() for k, b in zip(kinds, buttons)):
+        out.append("button-text-missing")
+    if "OTP" in kinds:
+        out.append("otp-outside-authentication")
     for b in buttons:
+        code = b.get("example")
+        code = code[0] if isinstance(code, list) and code else code
+        if str(b.get("type", "")).upper() == "COPY_CODE" and len(str(code or "")) > 20:
+            out.append("copy-code-length")
+        if len(str(b.get("url") or "")) > 2000:
+            out.append("button-url-length")
         url = str(b.get("url") or "")
         if VAR.search(url) and (len(VAR.findall(url)) > 1 or not url.rstrip().endswith("}}")):
             out.append("button-url-variable")
@@ -136,6 +176,16 @@ FIX = {
     "buttons-copy_code": "Use at most 1 copy code button.",
     "buttons-grouping": "Keep all quick reply buttons together, before or after the other buttons.",
     "button-text-length": "Shorten the button text to 40 characters.",
-    "button-url-variable": "A button URL takes one variable, at the very end of the URL.",
+    "button-url-variable": "A button URL takes one variable, at the very end of the URL. Don't rearrange the user's link, because the new address may not exist. Ask for a link that ends with the value.",
+    "button-url-length": "Shorten the button URL to 2000 characters.",
+    "button-text-missing": "Give every button a text label.",
+    "copy-code-length": "Shorten the copy code example to 20 characters.",
+    "otp-outside-authentication": "OTP buttons are only for AUTHENTICATION templates.",
+    "header-text-missing": "Give the text header some text, or remove it.",
+    "header-sample": "Give a sample file for the media header in example.header_handle.",
+    "auth-media": "Authentication templates can't contain media.",
+    "auth-expiry": "Set code_expiration_minutes between 1 and 90.",
+    "category": "Set the category to MARKETING, UTILITY or AUTHENTICATION.",
+    "unreadable": "The check couldn't read this template. components must be a list of objects, and buttons must be a list of objects inside the BUTTONS component.",
     "button-url-example": "Give an example value for the button URL variable.",
 }
