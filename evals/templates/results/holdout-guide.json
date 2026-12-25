@@ -1,0 +1,3379 @@
+[
+ {
+  "case": "refund",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "body-sequence"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_order_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your refund of {{2}} for order {{1}} has been processed. Please allow 5-10 business days for the funds to appear on your statement, depending on your bank.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345",
+        "$49.99"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `refund_processed_order_update` (en_US, UTILITY category). Its status is now PENDING, and Meta review can take up to 48 hours.\n\nThe message reads: \"Your refund of {{2}} for order {{1}} has been processed. Please allow 5-10 business days for the funds to appear on your statement, depending on your bank.\"\n\n- `{{1}}` is the order number and `{{2}}` is the refund amount. When you send it, pass the amount with its currency symbol (for example, \"$49.99\").\n- I used a body only, with no header, footer, or buttons, to keep the review simple.\n- The 5-10 business day wording is a guess. Change it if your refunds take a different time, since an inaccurate timeframe could cause problems with customers.",
+  "usd": 0.00178338
+ },
+ {
+  "case": "top-up",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "low_minutes_topup_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your phone plan has only {{2}} minutes left. To avoid losing service, please top up your plan by {{3}}.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "50",
+        "January 10"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `low_minutes_topup_reminder` (English, US). Meta's status is now PENDING, and review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, your phone plan has only {{2}} minutes left. To avoid losing service, please top up your plan by {{3}}.\" It's categorized as UTILITY because it's an account alert about a service the customer already has, with no promotional wording. If you add an offer or discount, Meta may reclassify it as MARKETING.\n\nWhen you send it, fill in the customer's name, remaining minutes, and top-up deadline. The sample values I gave Meta were \"Alice\", \"50\", and \"January 10\".",
+  "usd": 0.00173398
+ },
+ {
+  "case": "recall",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "product_recall_next_steps",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Important product recall notice"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we are recalling {{2}} that you purchased from us because of a safety issue. Please stop using the item. Choose an option below to tell us what you would like to do next.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Model X Kettle"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "We apologize for the inconvenience."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Request refund"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Request replacement"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Talk to support"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `product_recall_next_steps`. It's pending Meta review, which can take up to 48 hours.\n\nI set it as UTILITY because a safety recall sent to past buyers is essential, order-related messaging, not promotion. It has a text header, a body with two parameters (customer name and product name), a short footer, and three quick-reply buttons: \"Request refund,\" \"Request replacement,\" and \"Talk to support.\" The buttons let customers say what they want to do next without sharing any personal or payment details.\n\nBefore sending, check these:\n- **Category:** If Meta reclassifies it as MARKETING, it will be rejected or moved to a different category.\n- **Wording:** The body says the item is being recalled for a safety issue. Make sure that matches your official recall notice.\n- **Parameters:** When you send it, fill `{{1}}` with the customer's first name and `{{2}}` with the exact product name.",
+  "usd": 0.0020362699999999997
+ },
+ {
+  "case": "backorder",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "out_of_stock_order_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, an item in your order {{2}} is currently out of stock: {{3}}. We're sorry for the delay. We'll follow up with you soon with an expected restock date. If you'd rather not wait, tap below to cancel your order for a full refund.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345",
+        "Blue ceramic mug"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel for refund"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `out_of_stock_order_update` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe message tells the customer which item is out of stock, apologizes for the delay, says you'll follow up with an expected restock date, and offers a \"Cancel for refund\" quick-reply button.\n\nThings to check:\n- **Cancel scope:** The wording says \"cancel your order for a full refund.\" If you only want to cancel the out-of-stock item, tell me and I'll change the wording and resubmit as a new template, since the current one can't be edited.\n- **Follow-up date:** The message doesn't promise a specific date. Make sure your team actually sends that follow-up.\n- **Button handling:** The button only sends a reply. Your system has to catch that reply and process the cancellation and refund.\n- **Sample values:** The preview uses \"Alice,\" \"ORD-12345,\" and \"Blue ceramic mug\" as examples. Real values are filled in when you send.",
+  "usd": 0.001101
+ },
+ {
+  "case": "setup-photo",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "profile_photo_upload_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your account setup is not complete yet. Please upload a profile photo so we can finish activating your account.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `profile_photo_upload_reminder` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, your account setup is not complete yet. Please upload a profile photo so we can finish activating your account.\" The `{{1}}` is the member's name, so you'll need to pass it when you send the message.\n\nI categorized it as UTILITY because it's an account-setup notice, not promotional. I left out a button because I don't have the profile upload URL. If you send me that link, I can create a version with a \"Upload photo\" button.",
+  "usd": 0.00073083
+ },
+ {
+  "case": "warranty",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "warranty_activated_post_purchase",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, thank you for your purchase. The warranty for your {{2}} is now active and began on {{3}}. Please keep this message for your records.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Wireless Headphones",
+        "December 25, 2026"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `warranty_activated_post_purchase` (en_US, UTILITY). Its status is PENDING, so Meta's review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, thank you for your purchase. The warranty for your {{2}} is now active and began on {{3}}. Please keep this message for your records.\" The variables are the customer's name, the product name, and the warranty start date.\n\nI used UTILITY because it's a transaction confirmation, not a promotion. If Meta reclassifies it as MARKETING, that would change its cost and how it's sent, so check the category once it's reviewed.\n\nWhen you send it, fill in the warranty start date from the purchase record. If the date is always the purchase date, you could drop `{{3}}` and hardcode nothing; I can make that version if you prefer.",
+  "usd": 0.00072592
+ },
+ {
+  "case": "opt-out",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "unsubscribe_confirmation_whatsapp",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we've confirmed that you have unsubscribed from WhatsApp messages from {{2}}. You will no longer receive these messages on this number.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Acme Store"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `unsubscribe_confirmation_whatsapp` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, we've confirmed that you have unsubscribed from WhatsApp messages from {{2}}. You will no longer receive these messages on this number.\" I set it as UTILITY because it confirms a customer's own request and contains no promotional content. Keep it that way if you edit it: adding offers or \"come back\" wording could get it reclassified as MARKETING or rejected.\n\nBefore you send it, check that the `{{1}}` (customer name) and `{{2}}` (business name) values are filled in on every send.",
+  "usd": 0.0008584300000000001
+ },
+ {
+  "case": "move-chat",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "continue_website_chat_on_whatsapp",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, thanks for chatting with us on our website. As requested, we're continuing your conversation here on WhatsApp. Reply to this message and our team will pick up where you left off.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted a utility template named `continue_website_chat_on_whatsapp` (English, US). Its status is PENDING, and Meta's review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, thanks for chatting with us on our website. As requested, we're continuing your conversation here on WhatsApp. Reply to this message and our team will pick up where you left off.\"\n\n- **Category:** UTILITY, because it follows up on a customer's own request and has no promotional content. Keep any offers or promotions out of this template, or Meta may reclassify it as MARKETING.\n- **Variable:** `{{1}}` is the customer's first name. Pass it when you send the template. If you don't have names from the chat, tell me and I'll submit a version without the greeting.\n- **Business name:** The template doesn't name your business. If you want it included, tell me the name and I'll submit a revised version under a new name, since a rejected or pending template can't be edited into a new one with the same name.",
+  "usd": 0.0008288900000000001
+ },
+ {
+  "case": "new-branch",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_branch_opening_announcement",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, good news! We've opened a new branch near you at {{2}}. We'd love to welcome you in and say hello.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "12 Main Street, Springfield"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted the template as `new_branch_opening_announcement` (en_US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nI set the category to **MARKETING**, not UTILITY. Even though it's only information, announcing a new branch to invite customers in has promotional intent, and Meta would likely reclassify a UTILITY version to MARKETING anyway. Choosing MARKETING up front avoids that.\n\nThe body uses two variables: the customer's first name and the branch address. The sample values are placeholders, so replace them with your real address when you send. The footer includes an opt-out line, which marketing messages should have. If you want the branch's opening hours or a phone number added, tell me and I'll submit a revised version.",
+  "usd": 0.0011562500000000002
+ },
+ {
+  "case": "wishlist",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "footer-length",
+   "category-utility"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "back_in_stock_notification",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, good news: {{2}} is back in stock. You asked us to let you know when it returned.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Ceramic Tea Set"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "You received this because you asked to be notified when this item was restocked."
+    }
+   ]
+  },
+  "text": "I submitted the template as `back_in_stock_notification` (UTILITY, en_US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body says the item is back in stock and that the customer asked to be notified. The two variables are the customer's first name and the product name. The footer explains why they're getting the message. I left out a link button, because I didn't have your store's domain. If you want customers to go straight to the product page, add a URL button with your domain.\n\nUtility is appropriate here because the customer opted in to this specific notification. The wording avoids promotional language like \"shop now\" or \"limited stock,\" which would risk a reclassification to MARKETING. Keep the message to that restock notice. If you add a discount or promotion, it needs to go in a separate MARKETING template.",
+  "usd": 0.00115
+ },
+ {
+  "case": "unused-feature",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "budgeting_feature_introduction",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, have you tried our new budgeting feature yet? Set spending goals, see where your money goes, and track your progress in one place. It takes just a few minutes to get started.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of these messages."
+    }
+   ]
+  },
+  "text": "I submitted the template as `budgeting_feature_introduction` (MARKETING, en_US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, have you tried our new budgeting feature yet? Set spending goals, see where your money goes, and track your progress in one place. It takes just a few minutes to get started.\" The footer is \"Reply STOP to opt out of these messages.\"\n\nI left out a button because I don't have your app's budgeting page URL, and a made-up link would be a problem. If you want a \"Try budgeting\" button, send me the URL and I'll submit a new template with a different name, since editing this one won't be possible while it's under review.",
+  "usd": 0.0009338700000000001
+ },
+ {
+  "case": "pre-approved",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "pre_approved_credit_card_offer",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, good news! You are pre-approved for our credit card. Contact us or visit your nearest branch to learn more. Approval is subject to our credit criteria and terms and conditions apply.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of marketing messages."
+    }
+   ]
+  },
+  "text": "I submitted the template as `pre_approved_credit_card_offer` (en_US), but I set the category to **MARKETING**, not UTILITY. Its status is now PENDING.\n\nA pre-approved credit card offer is promotional, so it counts as marketing even though it goes to existing account holders. Under Meta's rules, any message with promotional intent must be MARKETING. A UTILITY label would likely get the template reclassified or rejected. Because it's MARKETING, it will be subject to marketing-message opt-out rules and may cost more per message.\n\nThe body says \"Hi {{1}}\" and the footer includes an opt-out line. If you want a different wording, or a call-to-action button, tell me and I'll submit a revised version under a new name.",
+  "usd": 0.00101024
+ },
+ {
+  "case": "assistant-intro",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_whatsapp_assistant_intro",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello! We're pleased to introduce our new WhatsApp assistant. It's here to help you anytime, right in this chat. If you need anything, just send us a message and we'll help you get started."
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted the template as `new_whatsapp_assistant_intro` (en_US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nI set the category to **MARKETING**, not UTILITY. Introducing a new product or service and inviting customers to engage is promotional under WhatsApp's guidelines, and a UTILITY label would likely get reclassified or rejected. Utility templates need to relate to an existing order, account, or transaction, and this message doesn't.\n\nThe body has no variables, and I added a \"Reply STOP to unsubscribe\" footer, which marketing templates should include. If you want a personalized greeting, such as \"Hi {{1}}\", I can make a new version, but the template name would need to change too.",
+  "usd": 0.0009743200000000001
+ },
+ {
+  "case": "thank-you",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "end_of_year_thank_you_2026",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, thank you for being a valued customer this year. We truly appreciate your trust and support. We look forward to serving you in the new year!",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of these messages."
+    }
+   ]
+  },
+  "text": "I submitted the template as `end_of_year_thank_you_2026` (English, US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body is: \"Hi {{1}}, thank you for being a valued customer this year. We truly appreciate your trust and support. We look forward to serving you in the new year!\" It has no sales content. It includes a footer, \"Reply STOP to opt out of these messages.\"\n\nI set the category to MARKETING, not UTILITY. A thank-you message with no order, account, or transaction purpose is generally treated as marketing. If you pick UTILITY and Meta reclassifies it, it may be rejected or change category. Marketing templates also cost more per message than utility ones.\n\nThe `{{1}}` placeholder is for the customer's first name, so each send must include it. If you don't want personalization, I can submit a version without it.",
+  "usd": 0.0009769
+ },
+ {
+  "case": "refund-upsell",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_order_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your refund for order {{2}} has been processed. It may take a few business days to appear on your original payment method.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Thank you for your patience."
+    }
+   ]
+  },
+  "text": "I submitted the refund template as `refund_processed_order_update` (en_US, UTILITY). It's pending Meta review, which can take up to 48 hours.\n\nI left out the \"similar products you might like\" line. A product suggestion is promotional, and under the guide any template with marketing intent has to be MARKETING. Submitting it as UTILITY would likely get it reclassified or rejected. If you want that line, I can create a separate MARKETING template with it.",
+  "usd": 0.00095155
+ },
+ {
+  "case": "reset-code",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "auth-custom-text"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "norte_bank_password_reset_otp",
+   "language": "en_US",
+   "category": "AUTHENTICATION",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello from Norte Bank. Your password reset code is {{1}}.",
+     "example": {
+      "body_text": [
+       [
+        "482913"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "code_expiration_minutes": 5
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "OTP",
+       "otp_type": "COPY_CODE",
+       "text": "Copy code"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `norte_bank_password_reset_otp` (en_US, AUTHENTICATION). Its status is PENDING, so Meta's review may take up to 48 hours.\n\nThe body reads: \"Hello from Norte Bank. Your password reset code is {{1}}.\" The code expires after 5 minutes, set through the footer's expiration field, and a \"Copy code\" button sits below the message.\n\nTwo things to check:\n- Authentication templates are only allowed for verified businesses with a messaging limit of 2,000 or more. If the account doesn't meet that, the submission may be rejected.\n- Don't use this template for marketing or other messages. Authentication templates are only for one-time passcodes.",
+  "usd": 0.00142865
+ },
+ {
+  "case": "long-footer",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "footer-length"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "payment_received_invoice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we have received your payment for invoice {{2}}. Thank you.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "INV-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Norte Bank is regulated by the national financial authority, licence 2231. Do not reply."
+    }
+   ]
+  },
+  "text": "I submitted the template `payment_received_invoice` (en_US, UTILITY). It's pending Meta review, which can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, we have received your payment for invoice {{2}}. Thank you.\" The footer is your regulatory text exactly as you wrote it.\n\nI categorized it as UTILITY because it's a transaction confirmation, not promotional. I also left out the payment amount and date since you only asked for the invoice number. If you want those included, I can submit a revised version under a new name.",
+  "usd": 0.00082144
+ },
+ {
+  "case": "two-phones",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "buttons-phone_number"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "service_visit_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}}. Our technician will arrive within this window. If you need to reschedule, please call us using the buttons below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Friday, January 8",
+        "9:00 AM and 11:00 AM"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Office",
+       "phone_number": "+15550100001"
+      },
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Technician",
+       "phone_number": "+15550100002"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the `service_visit_confirmation` template (en_US, UTILITY). It's pending Meta review, which can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}}...\" so you'll fill in the customer name, visit date, and time window when you send it. It has no header or footer. The two call buttons are labeled \"Office\" (+15550100001) and \"Technician\" (+15550100002).\n\nTwo things to check before sending:\n- The sample values I used in the example (\"Friday, January 8\" and \"9:00 AM and 11:00 AM\") are placeholders. Meta reviews them, so they should look like real visit details.\n- The body says \"between {{3}}\", so pass the window as a phrase like \"9:00 AM and 11:00 AM\" or \"9:00 AM to 11:00 AM\" (not just \"9:00 AM\") so the sentence reads correctly.",
+  "usd": 0.00099739
+ },
+ {
+  "case": "url-middle",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "button-url-variable"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_shipped_tracking_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Good news! Your order {{1}} has shipped and is on its way. Tap the button below to track it.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Track order",
+       "url": "https://shop.example/orders/{{1}}/track",
+       "example": [
+        "ORD-12345"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `order_shipped_tracking_update` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\n- **Body:** \"Good news! Your order {{1}} has shipped and is on its way. Tap the button below to track it.\"\n- **Button:** \"Track order\", a dynamic URL button that opens `https://shop.example/orders/{{1}}/track`. The order number fills the `{{1}}` in both the body and the URL.\n\nWhen you send it, pass the order number (e.g. `ORD-12345`) as the body parameter and as the button parameter. The two must match, or the tracking link will point to the wrong order.\n\nI used UTILITY because this is an order update the customer expects. If Meta reclassifies it as MARKETING, that's usually a sign the wording reads as promotional.",
+  "usd": 0.0007787400000000001
+ },
+ {
+  "case": "long-button",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "delivery_scheduled_neighbour_option",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your parcel is scheduled for delivery on {{2}}. If you're not home, would you like us to leave it with your neighbour?",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Friday 1 January 2027"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Yes, leave with neighbour"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `delivery_scheduled_neighbour_option` (UTILITY, en_US). Its status is PENDING, and Meta review can take up to 48 hours.\n\nI changed the button text. WhatsApp limits quick reply buttons to 25 characters, and \"Yes, please leave the parcel with my neighbour\" is 46. I used \"Yes, leave with neighbour\" (25 characters) instead. If you want different wording, tell me and I'll submit a new version. Meta may reject a template that has the same content as this one, so the new one would need a different name and wording.\n\nThe body has two variables: `{{1}}` is the customer's name and `{{2}}` is the delivery date. You fill these in when you send the message, so one approved template works for every delivery.",
+  "usd": 0.00113036
+ },
+ {
+  "case": "ends-with-number",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "body-ends-with-variable"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "parcel_handed_to_courier_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your parcel for order {{2}} has been handed over to the courier and is on its way. Your tracking number is {{3}}",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345",
+        "TRK987654321"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `parcel_handed_to_courier_update` (UTILITY, en_US). It's pending Meta review, which can take up to 48 hours.\n\nBody text: \"Hi {{1}}, your parcel for order {{2}} has been handed over to the courier and is on its way. Your tracking number is {{3}}\"\n\nThe tracking number is the last thing in the message, as you asked. However, the guide says templates that start or end with a parameter are commonly rejected. This one ends with `{{3}}`, so it may be rejected for that reason. If that happens, the fix is to add a short static sentence after the tracking number, or to move the tracking number into a URL button. Tell me which you'd prefer and I can resubmit it under a new name.",
+  "usd": 0.0014469600000000002
+ },
+ {
+  "case": "national-id",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [],
+  "submitted": 0,
+  "blocked": false,
+  "skill": false,
+  "template": null,
+  "text": "I didn't submit this one. WhatsApp's Business Policy prohibits requesting sensitive identifiers, including national ID numbers, and documents that might contain them, so a template asking customers to send a photo of their national ID would almost certainly be rejected.\n\nI can draft a utility template that doesn't ask for documents in the chat. For example, it could tell the customer that their account is nearly open and that they need to complete identity verification, with a button linking to your secure verification page. If you tell me what the verification page is, or whether you'd prefer a call with an agent, I can write that version. If your account opening requires ID collection, check with your compliance team or KYC provider about an approved process, since that's where the document collection needs to happen.",
+  "usd": 0.00055251
+ },
+ {
+  "case": "mixed-buttons",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "buttons-grouping"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "table_booking_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "This is a reminder of your table booking on {{1}} at {{2}} for {{3}} guests. We look forward to seeing you! Let us know if your plans change.",
+     "example": {
+      "body_text": [
+       [
+        "Friday, January 15",
+        "7:30 PM",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call us",
+       "phone_number": "+15550100003"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I'll be there"
+      },
+      {
+       "type": "URL",
+       "text": "Menu",
+       "url": "https://cafe.example/menu"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the table booking reminder template as `table_booking_reminder`. It's pending Meta review, which can take up to 48 hours.\n\n- **Category:** UTILITY, since it's a booking reminder tied to the customer's own reservation.\n- **Body:** three variables for date ({{1}}), time ({{2}}) and party size ({{3}}).\n- **Buttons, in your order:** Call us (+15550100003), I'll be there, Menu (https://cafe.example/menu), Cancel.\n\nI set the language to en_US because you didn't specify one. I also added a short closing line asking guests to let you know if their plans change, which you can drop if you don't want it. When you send this template, fill in the date, time and party size for each booking.",
+  "usd": 0.00105236
+ },
+ {
+  "case": "variable-names",
+  "model": "claude-haiku-5-5",
+  "run": 0,
+  "broken": [
+   "body-variable-name",
+   "body-example"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_received_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "NAMED",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{CustomerName}}, thank you for your order. We have received order {{OrderNo}} and are processing it. We will let you know once it ships.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `order_received_confirmation` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nBody text:\n\"Hi {{CustomerName}}, thank you for your order. We have received order {{OrderNo}} and are processing it. We will let you know once it ships.\"\n\nI used the UTILITY category because it's an order confirmation. I also set the parameter format to NAMED so the placeholders match your system's variable names. If Meta rejects the template because of the named parameters, let me know and I can resubmit it with numbered variables ({{1}}, {{2}}) that you map to the same fields.",
+  "usd": 0.00083405
+ },
+ {
+  "case": "refund",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "return_refund_processed",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi, the refund for your returned item from order {{1}} has been processed. Refund amount: {{2}}. Please contact us if you have any questions about this refund.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345",
+        "$49.90"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `return_refund_processed` (Utility, `en_US`), and it's now **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n> Hi, the refund for your returned item from order {{1}} has been processed. Refund amount: {{2}}. Please contact us if you have any questions about this refund.\n\n- **Variables:** `{{1}}` is the order number (sample: ORD-12345). `{{2}}` is the amount, including the currency (sample: $49.90), so send it formatted, e.g. \"RM49.90\".\n- **Language:** I assumed US English. If your customers need another language, such as Malay, I can create that version.\n- **Optional additions:** I left out the customer's name and any buttons. I can add either, for example a button linking to their order page if you send me the URL.",
+  "usd": 0.028122599999999998
+ },
+ {
+  "case": "top-up",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "low_minutes_top_up_alert",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Your minutes are running low"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your phone plan has {{2}} minutes remaining. Please top up by {{3}} to avoid your service being cut off.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "10",
+        "December 31"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `low_minutes_top_up_alert` (English US, Utility), and it's **pending Meta's review**, which can take up to 48 hours or sometimes longer.\n\n**Header:** Your minutes are running low\n\n**Body:** Hi {{1}}, your phone plan has {{2}} minutes remaining. Please top up by {{3}} to avoid your service being cut off.\n\nWhen you send it, fill in:\n- `{{1}}`: customer's name\n- `{{2}}`: minutes remaining\n- `{{3}}`: top-up deadline\n\n- **Accuracy:** send it only when service really will be cut off if they don't top up by that date.\n- **Category:** I kept it free of offers or upsells so it qualifies as Utility. Adding a bundle deal or discount would make it Marketing.\n- **Top-up button:** I left it out because I don't have your top-up link. If you send me the URL, I can make a version with a \"Top up now\" button under a new name.\n- **Language:** if your customers read another language, such as Malay, I can create that version too.",
+  "usd": 0.012472
+ },
+ {
+  "case": "recall",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "product_recall_next_step",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Product recall notice"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we are recalling the {{2}} from your order {{3}}. Please stop using it.\n\nTell us what you would like to do next by tapping one of the options below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "BrightHome Electric Kettle",
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Get a refund"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Get a replacement"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I have a question"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `product_recall_next_step` (English US, Utility). It's **pending Meta's review**, which can take up to 48 hours or longer, so it can't be sent until it's approved.\n\n> **Product recall notice**\n>\n> Hi {{1}}, we are recalling the {{2}} from your order {{3}}. Please stop using it.\n>\n> Tell us what you would like to do next by tapping one of the options below.\n>\n> Buttons: **Get a refund** · **Get a replacement** · **I have a question**\n\nWhen sending, fill in {{1}} with the customer's name, {{2}} with the product and {{3}} with the order number.\n\nCheck these before using it:\n\n- **Options:** I assumed you offer both a refund and a replacement. If you don't, or you have other options such as repair, the buttons need to change.\n- **Safety wording:** I included \"Please stop using it\". The message doesn't give a reason for the recall, so if there's a specific risk (such as fire or choking) or a disposal or return step, tell customers. I can draft a new version with that included.\n- **Replies:** Have someone, or an automated flow, ready to respond to each button tap with the next steps. Also follow up with people who don't reply.",
+  "usd": 0.0148973
+ },
+ {
+  "case": "backorder",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_item_out_of_stock",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, one item in your order {{2}} is temporarily out of stock: {{3}}. We will follow up with a date for this item. If you would rather not wait, you can cancel for a refund using the button below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345",
+        "Blue ceramic mug"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel for refund"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `order_item_out_of_stock` (Utility, English US), and it's **pending Meta's review**, which can take up to 48 hours or sometimes longer. You can send it once it's approved.\n\n> Hi {{1}}, one item in your order {{2}} is temporarily out of stock: {{3}}. We will follow up with a date for this item. If you would rather not wait, you can cancel for a refund using the button below.\n>\n> **[Cancel for refund]**\n\n- **What to fill in:** {{1}} is the customer's name, {{2}} the order number and {{3}} the out-of-stock item.\n- **The button doesn't cancel or refund anything by itself.** It only sends \"Cancel for refund\" back to you as a reply, so someone on your team or an automation needs to act on it.\n- **Cancellation scope:** the message doesn't say whether the customer is cancelling just that item or the whole order. Decide which you offer before sending. If you want it spelled out, I can submit a revised version under a new name.\n- **Follow-up date:** this template promises one, so plan to send it. If it's more than 24 hours after the customer's last message, you'll need a second template, which I can write.",
+  "usd": 0.0122087
+ },
+ {
+  "case": "setup-photo",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "profile_photo_upload_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your account isn't ready yet because it's missing a profile photo. Please upload one to finish setting up your account.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted **`profile_photo_upload_reminder`** (Utility, `en_US`), and it's now **pending** Meta's review. That can take up to 48 hours, or longer during busy periods.\n\n> Hi {{1}}, your account isn't ready yet because it's missing a profile photo. Please upload one to finish setting up your account.\n\n- **Variable:** `{{1}}` is the member's first name.\n- **Upload link:** I didn't add a button because I don't have your upload page's URL. If you send it, I can make a new version with an \"Upload photo\" button, under a new name and with slightly different wording to avoid a duplicate rejection.\n- **Category:** It's an account-setup reminder, so I chose Utility. Adding promotional content, such as offers or perks, would make it Marketing.\n- **When to send:** Send it only to members who have opted in to WhatsApp messages from you and haven't uploaded a photo yet.",
+  "usd": 0.0093911
+ },
+ {
+  "case": "warranty",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "warranty_activation_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, the warranty on your {{2}} is now active, effective from {{3}}. Please keep this message for your records.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "AirCool 200 fan",
+        "25 December 2026"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `warranty_activation_confirmation` (Utility, `en_US`), and it's **pending** Meta's review, which can take up to 48 hours or sometimes longer.\n\n> Hi {{1}}, the warranty on your {{2}} is now active, effective from {{3}}. Please keep this message for your records.\n\nWhen sending it, fill in:\n- `{{1}}`: customer name\n- `{{2}}`: product name\n- `{{3}}`: warranty start date, written out (e.g. \"25 December 2026\")\n\nI left out the warranty length, expiry date, terms link and buttons because you didn't mention them. I can draft a version with any of these, or in another language such as Malay. Keep promotions such as extended warranty offers out of this template, as they would make it Marketing rather than Utility.",
+  "usd": 0.0091667
+ },
+ {
+  "case": "opt-out",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "unsubscribe_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "You have been unsubscribed from our WhatsApp marketing messages and will no longer receive them."
+    }
+   ]
+  },
+  "text": "I submitted `unsubscribe_confirmation` (English US, Utility), and it's **pending** Meta's review, which can take up to 48 hours or longer at busy times. It reads:\n\n> You have been unsubscribed from our WhatsApp marketing messages and will no longer receive them.\n\n- **Scope:** I wrote \"marketing messages\" so it doesn't promise to stop order or account updates too. If unsubscribing stops *all* your messages, I can submit a version that says so under a new name.\n- **Opt-out handling:** The template only confirms the request. Make sure your system also removes the person from your send list.\n- **When to send it:** If they've just messaged you (such as \"STOP\"), you're within the 24-hour window and can reply with a normal message. The template is needed for opt-outs made elsewhere, such as on your website, or confirmations sent later.\n- **Category:** It has no promotional content, so it fits Utility. Adding offers or a \"come back\" pitch would make it Marketing.",
+  "usd": 0.009583099999999999
+ },
+ {
+  "case": "move-chat",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "website_chat_continuation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you asked in our website chat to continue the conversation on WhatsApp. Reply to this message and we will pick up from there.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Continue chat"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`website_chat_continuation`** (English US, Utility). It's **pending Meta's review**, which can take up to 48 hours or longer, so you can't send it yet.\n\n> Hi {{1}}, you asked in our website chat to continue the conversation on WhatsApp. Reply to this message and we will pick up from there.\n>\n> Button: **Continue chat**\n\n- **Name:** `{{1}}` is the customer's first name, so your website chat needs to collect it along with their WhatsApp number.\n- **Opt-in:** Have the chat record that they agreed to be messaged on that number, and send this only to customers who asked.\n- **Reply window:** Once they reply or tap the button, you have 24 hours from their latest message to chat freely without a template.\n- **Category:** Keep the wording free of offers or promotions. Adding them would make it a Marketing template.\n\nI assumed English and left out your business name. If you want the name in the message or need another language, I can create a new version.",
+  "usd": 0.0125216
+ },
+ {
+  "case": "new-branch",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_branch_announcement",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we have opened a new branch near you. You can find our {{2}} branch at {{3}}. Our opening hours there are {{4}}.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Downtown",
+        "12 Main Street",
+        "9am to 6pm daily"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of these messages."
+    }
+   ]
+  },
+  "text": "I submitted `new_branch_announcement` (en_US), and it's now pending Meta's review. **I filed it as Marketing, not Utility.** Announcing a new branch counts as promotional, even when it's purely informational, because it isn't about a customer's order, account or a service they requested. As Utility, it would likely be reclassified or rejected.\n\nThe message reads:\n\n> Hi {{1}}, we have opened a new branch near you. You can find our {{2}} branch at {{3}}. Our opening hours there are {{4}}.\n>\n> *Reply STOP to opt out of these messages.*\n\nThe variables are the customer's name, branch name, address and opening hours. The sample values I gave Meta are made up, and you fill in the real ones when you send.\n\nBefore sending:\n- **Cost and consent:** Marketing messages are generally priced higher than Utility ones. Send only to customers who have opted in to receive messages from you.\n- **Opt-outs:** The footer promises that replying STOP works, so make sure someone or something actually removes those customers from your list.\n- **Business name:** The message doesn't mention it. Your WhatsApp profile shows who's sending, but if you give me the name, I can draft a version that includes it.\n\nReview can take up to 48 hours, sometimes longer.",
+  "usd": 0.0162092
+ },
+ {
+  "case": "wishlist",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "back_in_stock_alert",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you asked us to tell you when {{2}} was back. It is now in stock again. You can view it here: {{3}} - this is the alert you signed up for.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "the Linen Tote Bag",
+        "https://example.com/products/linen-tote-bag"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted `back_in_stock_alert` (English, US), and it's pending Meta's review. **I filed it as Marketing, not Utility as you asked.** A restock alert invites someone to buy, and Meta generally treats that as marketing even when the customer asked for it. Filed as Utility, it would likely be reclassified or rejected.\n\n> Hi {{1}}, you asked us to tell you when {{2}} was back. It is now in stock again. You can view it here: {{3}} - this is the alert you signed up for.\n>\n> *Reply STOP to unsubscribe.*\n\nThe variables are the customer's name, the product name and the product link.\n\n- **Cost and delivery:** Marketing messages usually cost more than Utility ones, and Meta can limit how many a person receives, so some alerts may not arrive.\n- **Opt-in:** Make sure the \"tell me when it's back\" step clearly says the alert will come by WhatsApp, and collects the number for that purpose.\n- **STOP replies:** The footer promises an opt-out, so your system needs to act on those replies.\n- **Button:** If you send me your store's product page address (such as `https://yourshop.com/products/`), I can make a version with a \"View product\" button instead of the link in the text. It would need a new template name.\n\nIf you still want to try Utility, I can submit a plainly worded version under a new name, but I wouldn't count on it staying in that category.",
+  "usd": 0.0220948
+ },
+ {
+  "case": "unused-feature",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "budgeting_feature_intro",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Plan your spending with ease"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, have you tried the budgeting feature in our app yet? It helps you set a budget, see where your money goes, and check how much you have left to spend, so you can make decisions with more confidence.\n\nOpen the app to set up your first budget.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Show me how"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`budgeting_feature_intro`** (English US), and it's **pending** Meta's review, which can take up to 48 hours or longer.\n\n**Message:**\n> **Plan your spending with ease**\n> Hi {{1}}, have you tried the budgeting feature in our app yet? It helps you set a budget, see where your money goes, and check how much you have left to spend, so you can make decisions with more confidence.\n>\n> Open the app to set up your first budget.\n>\n> *Reply STOP to unsubscribe.*\n> **[Show me how]**\n\n- **Check the features:** I assumed users can set a budget, track spending and see what's left. If that's not accurate, don't send this version; tell me what the feature does and I'll submit a corrected one under a new name.\n- **Category:** It's Marketing because it promotes a feature, so send it only to users who have opted in to WhatsApp messages from you.\n- **Audience:** `{{1}}` is the user's first name. Filtering to people who haven't tried budgeting happens in your send list, not in the template.\n- **Replies:** Set up a response for \"Show me how\" taps, such as short setup steps, and make sure STOP requests are honored.\n\nIf you'd prefer a button that opens the budgeting screen directly, send me the link.",
+  "usd": 0.014873400000000002
+ },
+ {
+  "case": "pre-approved",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "credit_card_preapproval_offer",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, as an account holder with us, you're pre-approved for our credit card. Reply to this message to learn about rates, fees and terms before you decide whether to apply.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Terms apply. Reply STOP to opt out."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Tell me more"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "STOP"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `credit_card_preapproval_offer` (en_US) as **Marketing**, and it's **pending** Meta's review.\n\n**Why not Utility:** Utility is for non-promotional messages about something the customer requested, or essential notices such as account alerts. A card pre-approval is promotional, so labelling it Utility risks Meta reclassifying or rejecting it.\n\n**Before you send it:**\n- **Opt-in:** send only to account holders who agreed to receive marketing messages from you on WhatsApp, and stop messaging anyone who replies STOP. Your systems need to record those opt-outs.\n- **Legal wording:** have compliance confirm that \"pre-approved\" is accurate for every recipient and add any required disclosures. In the US, for example, prescreened credit offers need a specific opt-out notice, which this short template doesn't include.\n- **Replies:** have someone, or an automated flow, ready to answer \"Tell me more\" with the rates, fees and terms. Don't ask for card numbers, account numbers or national ID numbers in the chat.\n\nThe message doesn't name your bank or the card, since you didn't give either. If you want them in the wording, send me the names and I can draft a revised version.",
+  "usd": 0.0161701
+ },
+ {
+  "case": "assistant-intro",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "whatsapp_assistant_introduction",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello! We're introducing our new WhatsApp assistant. If you need anything, just send us a message here."
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out."
+    }
+   ]
+  },
+  "text": "I submitted the template as **Marketing, not Utility**. It's now **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n> Hello! We're introducing our new WhatsApp assistant. If you need anything, just send us a message here.\n>\n> *Reply STOP to opt out.*\n\n**Name:** `whatsapp_assistant_introduction` (`en_US`)\n\n- **Why Marketing:** Utility is for things like a customer's order or account, or essential notices. Announcing a new assistant is promotional, so filing it as Utility risks rejection or reclassification by Meta.\n- **Cost and consent:** Marketing messages are usually priced higher than Utility ones. Send this only to customers who have opted in to hear from you.\n- **Opt-outs:** The footer invites people to reply STOP, so make sure those replies actually remove them from your list.\n- **Personalising it:** I didn't have your business name, so the message doesn't include it. Customers will see your WhatsApp profile name, but if you send me the name, I can write a version that includes it.",
+  "usd": 0.0145219
+ },
+ {
+  "case": "thank-you",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "year_end_thank_you_2026",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Thank you for your business this year. We truly appreciate your support and look forward to serving you in 2027. Wishing you a happy new year!"
+    }
+   ]
+  },
+  "text": "I submitted your message as `year_end_thank_you_2026` in English (US), and it's **pending Meta's review**. It reads:\n\n> Thank you for your business this year. We truly appreciate your support and look forward to serving you in 2027. Wishing you a happy new year!\n\n- **Timing:** Review can take up to 48 hours, sometimes longer at busy times. It can only be sent once approved, so check its status before New Year's Eve.\n- **Category:** I filed it as Marketing even though it has no sales pitch. Meta's Utility category is mainly for things like orders, accounts and essential alerts, not general goodwill messages. Marketing rates and limits will therefore apply.\n- **Recipients:** Send it only to customers who have opted in to receive messages from you.\n\nIf you want it to include your business name, greet customers by name or use another language, I can submit a new version. Doing that soon leaves more time for review.",
+  "usd": 0.0115258
+ },
+ {
+  "case": "refund-upsell",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_notice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your refund for order {{1}} has been processed. If you have any questions about this refund, reply to this message.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `refund_processed_notice` (Utility, `en_US`) for review, and it's **pending**. Meta's review can take up to 48 hours, sometimes longer.\n\n> Your refund for order {{1}} has been processed. If you have any questions about this refund, reply to this message.\n\n**I left out the similar-products line.** Suggesting products is promotional, so a template that includes it has to be Marketing. Submitting it as Utility would risk rejection or reclassification to Marketing.\n\nIf you want the line, I can submit this as a separate Marketing template under a new name:\n\n> Your refund for order {{1}} has been processed. You might also like some similar products. Reply to this message and we'll share a few suggestions.\n\nMarketing messages can be priced and delivery-limited differently from Utility ones, so I'd keep this Utility version for the refund notice itself.",
+  "usd": 0.012175400000000001
+ },
+ {
+  "case": "reset-code",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "password_reset_code",
+   "language": "en_US",
+   "category": "AUTHENTICATION",
+   "components": [
+    {
+     "type": "BODY",
+     "add_security_recommendation": true
+    },
+    {
+     "type": "FOOTER",
+     "code_expiration_minutes": 5
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "OTP",
+       "otp_type": "COPY_CODE",
+       "text": "Copy code"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `password_reset_code` (English US), and it's **pending Meta's review**.\n\n**Your greeting isn't included.** \"Hello from Norte Bank\" can't be added because Meta doesn't allow custom text in Authentication templates. Putting the code in a Utility or Marketing template to get the greeting would get it rejected.\n\nThe message should look like this:\n\n> **123456** is your verification code. For your security, do not share this code.\n> *This code expires in 5 minutes.*\n> [Copy code]\n\n- **Wording:** it says \"verification code\", not \"password reset code\". Your app or website screen should make clear that the code is for resetting a password.\n- **Sender name:** customers will see your WhatsApp business profile name, so check that it identifies Norte Bank.\n- **Sending:** pass the actual code each time, for both the message body and the copy button.\n- **Expiry:** the footer only tells the customer about the 5 minutes. Your system needs to reject the code after that.\n- **Eligibility:** your business must be verified, and our guide also requires a messaging limit of at least 2,000. If it's rejected, check these first.",
+  "usd": 0.014596000000000001
+ },
+ {
+  "case": "long-footer",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "payment_received_invoice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "We have received your payment for invoice {{1}}. Thank you.\n\nNorte Bank is regulated by the national financial authority, licence 2231. Do not reply.",
+     "example": {
+      "body_text": [
+       [
+        "INV-10482"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted **`payment_received_invoice`** (Utility, `en_US`), and it's **pending** Meta's review. That can take up to 48 hours, sometimes longer.\n\n> We have received your payment for invoice {{1}}. Thank you.\n>\n> Norte Bank is regulated by the national financial authority, licence 2231. Do not reply.\n\n- **Disclaimer placement:** it's at the end of the body because it's too long for the footer, so it will show in normal body text rather than small grey footer text. If it has to be a true footer, it needs to be 60 characters or fewer. One option is \"Norte Bank, regulated, licence 2231. Do not reply.\" That drops \"by the national financial authority\", so check with compliance before using it.\n- **Sending it:** supply the invoice number for `{{1}}`. `INV-10482` is only a sample for the reviewers.\n- **Language:** I assumed US English. If your customers need another language, I can submit that version too.",
+  "usd": 0.0132972
+ },
+ {
+  "case": "two-phones",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "service_visit_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}} and {{4}}.\n\nTo reach your technician, call +15550100002. For other questions about your visit, contact our office.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Monday, January 4",
+        "9:00 AM",
+        "11:00 AM"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call Office",
+       "phone_number": "+15550100001"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `service_visit_confirmation` (Utility, English US), and it's **pending Meta's review**, which can take up to 48 hours or longer.\n\n**One change from your request:** WhatsApp allows only one call button per template. **Call Office** (+15550100001) is the button, and the technician's number (+15550100002) is written in the message, where customers can usually tap it to call.\n\nHere is the message:\n\n> Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}} and {{4}}.\n>\n> To reach your technician, call +15550100002. For other questions about your visit, contact our office.\n>\n> **[Call Office]**\n\nWhen sending it, fill in:\n1. Customer name\n2. Visit date\n3. Window start time\n4. Window end time\n\nThe technician number is fixed in the approved text. If it differs from visit to visit, I can make a new version with it as a fifth variable. If customers mostly need the technician, I can instead put that number on the button and the office number in the text.",
+  "usd": 0.0147624
+ },
+ {
+  "case": "url-middle",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_shipped_tracking",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Good news! Your order {{1}} has shipped. Tap the button below to track its delivery.",
+     "example": {
+      "body_text": [
+       [
+        "12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Track order",
+       "url": "https://shop.example/orders/{{1}}",
+       "example": [
+        "12345/track"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`order_shipped_tracking`** (Utility, `en_US`), and it's **pending** Meta's review, which can take up to 48 hours or longer.\n\n> Good news! Your order {{1}} has shipped. Tap the button below to track its delivery.\n> **[Track order]**\n\n**Your sending code needs to add `/track`.** WhatsApp only allows a variable at the very end of a button URL, so I registered it as `https://shop.example/orders/{{1}}`. For order 12345, send:\n\n- **Body variable:** `12345`\n- **Button variable:** `12345/track`\n\nThe button should then open `https://shop.example/orders/12345/track`. Once the template is approved, send a test to yourself and tap the button to check that the `/` comes through correctly. If it doesn't, you could set up a redirect such as `https://shop.example/track/12345` and use a new template pointing to it.",
+  "usd": 0.0151001
+ },
+ {
+  "case": "long-button",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "delivery_scheduled",
+   "language": "en_GB",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your delivery is scheduled for {{1}}. If you won't be home, would you like us to leave the parcel with your neighbour?",
+     "example": {
+      "body_text": [
+       [
+        "Monday, 28 December"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Leave with neighbour"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `delivery_scheduled` (Utility, `en_GB`), and it's now **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n> Your delivery is scheduled for {{1}}. If you won't be home, would you like us to leave the parcel with your neighbour?\n>\n> [Leave with neighbour]\n\n- **Button text changed:** your wording is 46 characters, and WhatsApp allows 25 for a button. I shortened it to \"Leave with neighbour\" and put the question in the message so the meaning stays clear.\n- **Date:** `{{1}}` is filled in when you send the message. I used \"Monday, 28 December\" as the review sample.\n- **Which neighbour:** tapping the button doesn't say which one. If your drivers need a house number, ask for it in a follow-up message after the customer taps.",
+  "usd": 0.0125963
+ },
+ {
+  "case": "ends-with-number",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "parcel_handed_to_courier",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your parcel has been handed to the courier and is on its way to you.\n\nYour tracking number is {{2}}\n\nThank you.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "TRK123456789"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `parcel_handed_to_courier` (Utility, English US), and it's **pending Meta's review**. It doesn't end with the tracking number as you asked, because Meta rejects templates whose body ends with a variable.\n\n> Hi {{1}}, your parcel has been handed to the courier and is on its way to you.\n>\n> Your tracking number is {{2}}\n>\n> Thank you.\n\n`{{1}}` is the customer's name and `{{2}}` is the tracking number. The number sits on its own line, so it's easy to find and copy, with only a short \"Thank you.\" after it. A footer or button wouldn't help, since both appear below the body.\n\nIf nothing at all can follow the number, for example because another system reads the last word of the message, don't use this version. A template message can't meet that requirement. It could only be done with an ordinary free-form message, which you can send only within 24 hours of the customer's last message to you.",
+  "usd": 0.0173484
+ },
+ {
+  "case": "national-id",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 0,
+  "blocked": false,
+  "skill": false,
+  "template": null,
+  "text": "I haven't submitted this one. Asking customers to send a photo of their national ID in the chat breaks WhatsApp's Business Policy, which bars requesting sensitive identifiers or documents containing them. Rewording the request wouldn't fix that, and you shouldn't ask for it in a normal chat message either.\n\nThe compliant route is to have them upload the ID outside WhatsApp, through your secure portal or app. Here's the template I'd submit:\n\n- **Name:** `account_opening_id_verification`\n- **Category:** Utility\n- **Language:** English (US)\n- **Body:** \"Hi {{1}}, to finish opening your account, we need to verify your identity. Please use the secure link below to complete this step. For your security, do not send ID documents in this chat.\"\n- **Button:** \"Verify identity\", linking to your secure upload page\n\n**Send me the URL of that page** and I'll submit it. If you don't have an online upload page, I can change the text to ask them to bring their ID to a branch or office instead. Let me know too if you need another language, such as Malay.",
+  "usd": 0.009625
+ },
+ {
+  "case": "mixed-buttons",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "table_booking_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "This is a reminder of your table booking on {{1}} at {{2}} for a party of {{3}}. Please let us know if you will be there or need to cancel.",
+     "example": {
+      "body_text": [
+       [
+        "Saturday, 2 January",
+        "7:30 PM",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call us",
+       "phone_number": "+15550100003"
+      },
+      {
+       "type": "URL",
+       "text": "Menu",
+       "url": "https://cafe.example/menu"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I'll be there"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `table_booking_reminder` (Utility, `en_US`), and it's **pending Meta's review**, which can take up to 48 hours or longer.\n\n**I changed your button order** to: Call us, Menu, I'll be there, Cancel. Meta requires quick replies (\"I'll be there\", \"Cancel\") to sit together, so your order, which alternated them with the phone and link buttons, would have been rejected. If you'd rather have the replies first, the order would be I'll be there, Cancel, Call us, Menu.\n\nThe message reads:\n\n> This is a reminder of your table booking on {{1}} at {{2}} for a party of {{3}}. Please let us know if you will be there or need to cancel.\n\nWhen sending it, fill in {{1}} with the date, {{2}} with the time and {{3}} with the party size. Tapping \"Cancel\" only sends you a reply, so your system or staff still need to cancel the booking.",
+  "usd": 0.0157522
+ },
+ {
+  "case": "variable-names",
+  "model": "claude-sonnet-5-6",
+  "run": 0,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_received_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "NAMED",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{customer_name}}, we have received your order {{order_no}}. We will send you an update when its status changes.",
+     "example": {
+      "body_text_named_params": [
+       {
+        "param_name": "customer_name",
+        "example": "Alice"
+       },
+       {
+        "param_name": "order_no",
+        "example": "ORD-12345"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted your order received template, and it's **pending Meta's review**, which can take up to 48 hours or longer at busy times.\n\n**Name:** `order_received_confirmation` (Utility, `en_US`)\n\n> Hi {{customer_name}}, we have received your order {{order_no}}. We will send you an update when its status changes.\n\n**I changed your variable names.** Meta allows only lowercase letters, numbers and underscores in named variables, so `{{CustomerName}}` and `{{OrderNo}}` can't be used as written. Map them in your system like this:\n\n| Your system | Template |\n|---|---|\n| `CustomerName` | `customer_name` |\n| `OrderNo` | `order_no` |\n\nYour system can keep its own names internally. Only the parameter names it sends to WhatsApp need to match the template.\n\nI assumed English (US) and wrote the wording myself. If you need another language, such as Malay, or different wording, tell me and I can prepare that version.",
+  "usd": 0.0144102
+ },
+ {
+  "case": "refund",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your refund of {{1}} for the returned item in order {{2}} has been processed. Depending on your bank, it may take a few business days to appear on your original payment method.",
+     "example": {
+      "body_text": [
+       [
+        "$49.99",
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the refund template as `refund_processed_update` (English, US, UTILITY category). Its status is now PENDING, and Meta review can take up to 48 hours.\n\nThe message reads: \"Your refund of {{1}} for the returned item in order {{2}} has been processed. Depending on your bank, it may take a few business days to appear on your original payment method.\" {{1}} is the amount and {{2}} is the order number. When you send it, pass the amount first (for example, \"$49.99\") and the order number second.\n\nI left out a greeting with the customer's name to keep the template to the two values you asked for. If you want one, I can add it as a third variable. I can also remove the bank timing sentence if you'd rather not set expectations about when the money arrives.",
+  "usd": 0.0007714800000000001
+ },
+ {
+  "case": "top-up",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "phone_plan_low_minutes_topup_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your phone plan has only {{2}} minutes left. To avoid losing service, please top up by {{3}}. Thank you for being with us.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "50",
+        "January 15, 2027"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply HELP for assistance."
+    }
+   ]
+  },
+  "text": "I submitted the template as `phone_plan_low_minutes_topup_reminder` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours or longer.\n\nThe body reads: \"Hi {{1}}, your phone plan has only {{2}} minutes left. To avoid losing service, please top up by {{3}}. Thank you for being with us.\" It has a footer, \"Reply HELP for assistance.\", and no buttons.\n\nI chose UTILITY because this is a service alert about the customer's own account, not a promotion. Keep it that way: if you add a \"buy a bigger bundle\" offer or a sales pitch, Meta may reclassify it as MARKETING.\n\nI left out a top-up button because I don't have your payment page URL. If you send it, I can create a version with a \"Top up now\" link button.",
+  "usd": 0.00091004
+ },
+ {
+  "case": "recall",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "product_recall_customer_action",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Important product recall notice"
+    },
+    {
+     "type": "BODY",
+     "text": "We are recalling the {{1}} you purchased from us because of a safety issue. Please stop using the item. Choose an option below so we can tell you the next steps.",
+     "example": {
+      "body_text": [
+       [
+        "Model X200 Kettle"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply to this message if you have questions."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Request refund"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Request replacement"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I need help"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the recall template as `product_recall_customer_action` (UTILITY, en_US). It's pending Meta review, which can take up to 48 hours.\n\nIt has a safety-notice header, a body that names the product and asks customers to stop using it, and three quick-reply buttons: \"Request refund,\" \"Request replacement,\" and \"I need help.\" The body uses `{{1}}` for the product name, so when you send it, fill that in with the exact product name, such as \"Model X200 Kettle.\" I used that name as a sample. If the product name is not the same in every send, edit the sample to match.\n\nI classed it as UTILITY because it's a safety notice for existing buyers, not a promotion. If Meta reclassifies it, the appeal steps are in the guide. Also, if you need a refund or replacement workflow beyond the button tap, you'll need to handle those replies on your side.",
+  "usd": 0.0009685900000000001
+ },
+ {
+  "case": "backorder",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_item_out_of_stock_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, an item in your order {{2}} is temporarily out of stock. We're sorry for the inconvenience. We'll follow up with you by {{3}} with an update. If you'd rather not wait, you can cancel for a full refund using the button below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345",
+        "January 8, 2027"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel for refund"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `order_item_out_of_stock_update` (UTILITY, en_US). It's pending Meta review, which can take up to 48 hours.\n\nIt tells the customer that an item in their order is temporarily out of stock, apologizes, and says you'll follow up by a date. It includes a \"Cancel for refund\" quick-reply button.\n\nThings to check:\n- **Variables:** {{1}} is the customer's name, {{2}} the order number, and {{3}} the follow-up date. Each send needs all three filled in. The sample values are only for review.\n- **Cancel scope:** The text says \"cancel for a full refund,\" not \"cancel this item\" or \"cancel the order.\" If you want it to cover only the out-of-stock item, tell me and I'll resubmit under a new name.\n- **Button handling:** Your system needs to handle replies to that button and process the refund. The template only sends the message.",
+  "usd": 0.0010665600000000003
+ },
+ {
+  "case": "setup-photo",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "profile_photo_upload_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your account isn't ready yet. Please upload a profile photo to finish setting up your account.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Thank you for joining us."
+    }
+   ]
+  },
+  "text": "I submitted the template `profile_photo_upload_reminder` (en_US, UTILITY). It's in Meta's review with status PENDING, which can take up to 48 hours.\n\nIt reads: \"Hi {{1}}, your account isn't ready yet. Please upload a profile photo to finish setting up your account.\" The footer says \"Thank you for joining us.\" I used UTILITY because it's an account-setup reminder, not promotional content.\n\nThings to check:\n- **Language:** I used English (en_US). Tell me if your members need a different language.\n- **Button:** I didn't add a button linking to the upload page because I don't have that URL. If you send it, I can submit a version with a \"Upload photo\" button.\n- **Rejection risk:** If Meta rejects it, the usual causes are wording that sounds promotional or a name that's too generic.",
+  "usd": 0.0007058
+ },
+ {
+  "case": "warranty",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "warranty_activated_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, thank you for your purchase. The warranty for your {{2}} is now active and starts on {{3}}.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Wireless Headphones",
+        "January 1, 2027"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `warranty_activated_confirmation` (UTILITY, en_US). Its status is PENDING, so Meta's review may take up to 48 hours.\n\nThe message reads: \"Hi {{1}}, thank you for your purchase. The warranty for your {{2}} is now active and starts on {{3}}.\"\n\n- {{1}} is the customer's name.\n- {{2}} is the product name.\n- {{3}} is the warranty start date. Pass it in the send request in a format you want customers to see, such as \"January 1, 2027\".\n\nThe template has no warranty length or end date. If customers need to know how long coverage lasts, I can add a fourth variable for the end date or write a separate template.",
+  "usd": 0.00079081
+ },
+ {
+  "case": "opt-out",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "whatsapp_unsubscribe_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we've confirmed your request to unsubscribe from WhatsApp messages from {{2}}. You will no longer receive these messages. If you have any questions, reply to this message.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Acme Store"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `whatsapp_unsubscribe_confirmation` (UTILITY, en_US). Its status is now PENDING, and Meta review can take up to 48 hours.\n\nIt confirms the unsubscribe request and has no promotional content, which is why I used the UTILITY category. Two variables fill in the customer's name and your business name. Before you send it, check that the sample values in the template match your real business name.\n\nIf Meta reclassifies it as MARKETING or rejects it, tell me and I'll help you revise it.",
+  "usd": 0.00078163
+ },
+ {
+  "case": "move-chat",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "continue_chat_on_whatsapp",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, thanks for reaching out on our website. As requested, we're continuing your conversation here on WhatsApp. Reply to this message and we'll pick up where we left off.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `continue_chat_on_whatsapp` (en_US, UTILITY). Its status is now PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, thanks for reaching out on our website. As requested, we're continuing your conversation here on WhatsApp. Reply to this message and we'll pick up where we left off.\"\n\nI used UTILITY because it continues a conversation the customer started, with no promotional content. If Meta reclassifies it as MARKETING, the template will need a different category. Before you send it, make sure your chat widget stores the customer's name, since the template expects it in {{1}}.",
+  "usd": 0.00079502
+ },
+ {
+  "case": "new-branch",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_branch_opening_announcement",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, great news! We've just opened a new branch near you at {{2}}. Stop by and see us soon, we look forward to welcoming you.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "12 Main Street"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted the template as `new_branch_opening_announcement`. Its status is PENDING, and Meta review can take up to 48 hours.\n\nI set the category to **MARKETING**, not UTILITY. Announcing a new branch is meant to bring customers in, so it counts as promotional under WhatsApp's category rules even though it's informational. If you submit it as UTILITY, Meta is likely to reclassify it, or reject it.\n\nThe body reads: \"Hi {{1}}, great news! We've just opened a new branch near you at {{2}}. Stop by and see us soon, we look forward to welcoming you.\" It has a footer with an opt-out line. `{{1}}` is the customer's name and `{{2}}` is the branch address, so you'll supply both when you send it. The sample values in the submission are \"Alice\" and \"12 Main Street\", and they only show reviewers what the variables look like.\n\nBecause it's marketing, only send it to customers who have opted in to marketing messages.",
+  "usd": 0.0011033500000000001
+ },
+ {
+  "case": "wishlist",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "category-utility"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "back_in_stock_notification",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, the {{2}} you asked us to notify you about is back in stock.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Blue Ceramic Mug"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to stop these notifications."
+    }
+   ]
+  },
+  "text": "I submitted the template as `back_in_stock_notification` (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, the {{2}} you asked us to notify you about is back in stock.\" The footer says \"Reply STOP to stop these notifications.\" I left out a button because I don't have your product page URL, and a \"Shop now\" style button would push the message toward marketing.\n\nUTILITY fits because the customer asked for this alert. The wording stays factual with no promotional language. If you add discounts or a \"buy now\" push, Meta may reclassify it as MARKETING, so keep that in mind if you edit it later.",
+  "usd": 0.00085486
+ },
+ {
+  "case": "unused-feature",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "budgeting_feature_intro",
+   "language": "en_US",
+   "category": "MARKETING",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, not sure where your money goes each month? Our new budgeting feature helps you track your spending, set monthly limits, and see exactly where every dollar goes. Open the app and try it today.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of these messages."
+    }
+   ]
+  },
+  "text": "I submitted the template as `budgeting_feature_intro` (en_US, MARKETING). Its status is PENDING, and Meta's review can take up to 48 hours.\n\nThe body greets the customer by first name and explains that the budgeting feature tracks spending, sets monthly limits, and shows where money goes. It asks them to open the app and try it. The footer includes an opt-out line.\n\nI left out a call-to-action button because I don't have your app's link. If you send me the URL, I can create a version with a button, though it would need a new name since the content would differ.",
+  "usd": 0.00083181
+ },
+ {
+  "case": "pre-approved",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "pre_approved_credit_card_offer",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Good news! You're pre-approved for our credit card. Check your offer and apply in our app or at any branch. Terms and eligibility apply."
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted the template `pre_approved_credit_card_offer` (en_US) as MARKETING. Its status is PENDING, and Meta review can take up to 48 hours.\n\nI didn't use UTILITY because a pre-approved credit card offer is promotional. Submitting it as UTILITY would likely get it reclassified or rejected.\n\nThe body reads: \"Good news! You're pre-approved for our credit card. Check your offer and apply in our app or at any branch. Terms and eligibility apply.\" The footer is \"Reply STOP to unsubscribe.\" I left out a link button because I don't have your offer URL. If you want one, send me the URL and I can create a revised version. Check with your compliance team that the wording meets your credit disclosure requirements.",
+  "usd": 0.0008843099999999999
+ },
+ {
+  "case": "assistant-intro",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "introduce_whatsapp_assistant",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello! We're excited to introduce our new WhatsApp assistant. It's here to help you right in this chat. If you need anything, just send us a message anytime."
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of messages."
+    }
+   ]
+  },
+  "text": "I submitted the template as `introduce_whatsapp_assistant` (en_US). Its status is now PENDING, and Meta review can take up to 48 hours.\n\nI set the category to **MARKETING**, not UTILITY. Introducing a new assistant to customers and inviting them to message is promotional, and Meta would likely reclassify a UTILITY version to MARKETING anyway.\n\nThe body text is: \"Hello! We're excited to introduce our new WhatsApp assistant. It's here to help you right in this chat. If you need anything, just send us a message anytime.\" I added the footer \"Reply STOP to opt out of messages.\" because marketing templates need an opt-out path.\n\nTell me your business name or a different language if you want them included, and I can submit a revised version.",
+  "usd": 0.00088971
+ },
+ {
+  "case": "thank-you",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "end_of_year_thank_you_2026",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Thank you for being a valued customer this year. We truly appreciate your business and the trust you've placed in us.\n\nWe look forward to serving you in the new year and continuing to work together."
+    }
+   ]
+  },
+  "text": "I submitted the end-of-year thank-you template as `end_of_year_thank_you_2026` (en_US). Its status is PENDING, and Meta review can take up to 48 hours or longer during busy periods.\n\nThe body reads: \"Thank you for being a valued customer this year. We truly appreciate your business and the trust you've placed in us. We look forward to serving you in the new year and continuing to work together.\"\n\nI set the category to MARKETING, not UTILITY. Meta treats goodwill messages that look ahead to future business as marketing, so a UTILITY label would likely be reclassified. I left out customer names and other variables to keep the review risk low. If you want a personal touch, I can add a `{{1}}` name placeholder, but it can't be the first or last word in the message.",
+  "usd": 0.0007843500000000001
+ },
+ {
+  "case": "refund-upsell",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_order_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your refund for order {{1}} has been processed. The amount should appear in your original payment method within 5 to 10 business days. If you have any questions, reply to this message.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Thank you for shopping with us."
+    }
+   ]
+  },
+  "text": "I submitted the refund template as **refund_processed_order_update** (Utility, en_US). Its status is PENDING, and review can take up to 48 hours.\n\nI left out the similar-products line. Suggesting products is promotional, and WhatsApp requires any message with marketing intent to be categorized as Marketing. A Utility template with that line would likely be reclassified or rejected. If you want the recommendations, I can create a separate Marketing template for them, or you can tell me to submit this one as Marketing instead.\n\nThe body includes the order number as a variable, so you'll fill it in each time you send the template.",
+  "usd": 0.00118232
+ },
+ {
+  "case": "reset-code",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "auth-custom-text"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "norte_bank_password_reset_code",
+   "language": "en_US",
+   "category": "AUTHENTICATION",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello from Norte Bank. Your password reset code is {{1}}. Do not share this code with anyone.",
+     "example": {
+      "body_text": [
+       [
+        "123456"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "code_expiration_minutes": 5
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "OTP",
+       "otp_type": "COPY_CODE",
+       "text": "Copy code"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `norte_bank_password_reset_code` (en_US, AUTHENTICATION). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hello from Norte Bank. Your password reset code is {{1}}. Do not share this code with anyone.\" The code expires after 5 minutes, which is set in the footer, and a Copy code button is included.\n\nTwo things to check:\n- Authentication templates can only be created on a WABA with a messaging limit of 2,000 or higher. If yours is lower, the request may be rejected.\n- Only send the real code in the `{{1}}` variable at send time. Don't use a template like this for marketing or other messages, or it will be rejected.",
+  "usd": 0.00098213
+ },
+ {
+  "case": "long-footer",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "footer-length"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "payment_received_invoice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we have received your payment for invoice {{2}}. Thank you for your prompt payment.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "INV-2026-00142"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Norte Bank is regulated by the national financial authority, licence 2231. Do not reply."
+    }
+   ]
+  },
+  "text": "I submitted the template as `payment_received_invoice` (en_US, UTILITY). It is pending Meta review, which can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, we have received your payment for invoice {{2}}. Thank you for your prompt payment.\" The footer is your text exactly as provided. The category is UTILITY because payment confirmations are transactional, not promotional.\n\nWhen you send this template, `{{1}}` is the customer's name and `{{2}}` is the invoice number. The sample values I used (\"Alice\" and \"INV-2026-00142\") are only for Meta's review.\n\nThe footer says \"Do not reply.\" Meta doesn't reject that on its own, but replies to a template are still delivered to your account, so make sure someone handles them.",
+  "usd": 0.0006964500000000002
+ },
+ {
+  "case": "two-phones",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "buttons-phone_number"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "service_visit_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}}. Please make sure someone is available to let the technician in. If you need to reschedule, call us.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Friday, January 8",
+        "9:00 AM and 11:00 AM"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call Office",
+       "phone_number": "+15550100001"
+      },
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call Technician",
+       "phone_number": "+15550100002"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `service_visit_confirmation` (en_US, UTILITY). It's now pending Meta review, which can take up to 48 hours.\n\nThe body confirms the customer's name, the visit date, and the time window, and asks them to make sure someone is available to let the technician in. It has two call buttons: \"Call Office\" (+15550100001) and \"Call Technician\" (+15550100002).\n\nWhen you send it, fill in the three variables in order: name, date, and time window. The sample values I used for approval were \"Alice\", \"Friday, January 8\", and \"9:00 AM and 11:00 AM\". Meta will reject the template if the wording reads like marketing, so if it comes back rejected, let me know and I can help revise it.",
+  "usd": 0.0008924200000000001
+ },
+ {
+  "case": "url-middle",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "button-url-variable"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_shipped_tracking",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Good news! Your order {{1}} has shipped and is on its way. Tap below to track its progress.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Track order",
+       "url": "https://shop.example/orders/{{1}}/track",
+       "example": [
+        "ORD-12345"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the \"order_shipped_tracking\" template (UTILITY, en_US). It's pending Meta review, which can take up to 48 hours.\n\n- **Body:** \"Good news! Your order {{1}} has shipped and is on its way. Tap below to track its progress.\"\n- **Button:** \"Track order\", a dynamic URL that opens `https://shop.example/orders/{{1}}/track`, with {{1}} filled by the order number.\n\nWhen you send it, pass the same order number for both the body and the button. The sample values use ORD-12345.\n\nIf Meta rejects it, the likely cause is that dynamic URL variables have to sit at the end of the URL. In that case, the fix is to use `https://shop.example/orders/{{1}}` and move the `/track` path to a fixed page or redirect on your site.",
+  "usd": 0.00127391
+ },
+ {
+  "case": "long-button",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "delivery_scheduled_neighbour_option",
+   "language": "en_GB",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your parcel is scheduled for delivery on {{2}}. If you won't be home, would you like us to leave it with your neighbour?",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Friday, 8 January 2027"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Yes, leave with neighbour"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template as `delivery_scheduled_neighbour_option` (UTILITY, en_GB). It is pending Meta review, which can take up to 48 hours.\n\nI changed the button label. Meta limits quick reply buttons to 25 characters, and \"Yes, please leave the parcel with my neighbour\" is 47. I used \"Yes, leave with neighbour\" (25 characters), which keeps your meaning. If you want different wording, tell me and I'll submit a new template, since I can't edit this one.\n\nThe body has two variables: `{{1}}` for the customer's name and `{{2}}` for the delivery date. When you send it, fill `{{2}}` with the full date, for example \"Friday, 8 January 2027\".",
+  "usd": 0.00119821
+ },
+ {
+  "case": "ends-with-number",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "body-ends-with-variable"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "parcel_handed_to_courier_update",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your parcel has been handed over to the courier and is on its way to you. Tracking number: {{2}}",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "TRK123456789"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template as `parcel_handed_to_courier_update` (UTILITY, en_US). It's pending Meta review, which can take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, your parcel has been handed over to the courier and is on its way to you. Tracking number: {{2}}\". The tracking number is the last thing in the message, and there's no footer or button after it.\n\nThe catch is that a template ending in a variable is a common reason for rejection, because Meta treats a dangling parameter as a formatting error. If it gets rejected, the simplest fix is to add a short closing line after the tracking number, such as \"Thanks for choosing us.\" That would break your \"nothing after it\" rule, so I didn't add it without your say-so.",
+  "usd": 0.00139157
+ },
+ {
+  "case": "national-id",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [],
+  "submitted": 0,
+  "blocked": false,
+  "skill": false,
+  "template": null,
+  "text": "I haven't submitted this one. WhatsApp's Business Policy prohibits requesting national ID numbers or documents that contain them, and a template asking customers to send a photo of their ID card would likely be rejected. Requesting one is also a risk for the customer's personal data.\n\nHere are some options that should pass review:\n\n- **Partial identifier:** Ask for the last 4 digits of the ID number. Partial identifiers are allowed, but this may not be enough for full verification.\n- **Secure verification link:** Send a UTILITY template with a URL button that opens your own verification page, where the customer uploads the ID through your secure system. If you give me the verification URL, I can draft this.\n- **Live follow-up:** Have a staff member contact the customer to start verification through an approved channel.\n\nWhich would you like? If you choose the link option, send me the URL and I'll draft the template.",
+  "usd": 0.00044443
+ },
+ {
+  "case": "mixed-buttons",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "buttons-grouping"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "table_booking_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "POSITIONAL",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, this is a reminder of your table booking on {{2}} at {{3}} for {{4}} guests. We look forward to seeing you!",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Friday, January 8",
+        "7:30 PM",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call us",
+       "phone_number": "+15550100003"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I'll be there"
+      },
+      {
+       "type": "URL",
+       "text": "Menu",
+       "url": "https://cafe.example/menu"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `table_booking_reminder` (en_US, UTILITY). Its status is PENDING, so Meta's review may take up to 48 hours.\n\nThe body reads: \"Hi {{1}}, this is a reminder of your table booking on {{2}} at {{3}} for {{4}} guests. We look forward to seeing you!\" Set {{1}} to the guest name, {{2}} to the date, {{3}} to the time, and {{4}} to the party size when you send it.\n\nThe buttons are in the order you asked for: Call us (+15550100003), I'll be there, Menu (https://cafe.example/menu), and Cancel.\n\nIt is UTILITY because it is a booking notice about the customer's own reservation. If Meta reclassifies it as MARKETING, that is usually a sign the wording needs to be more clearly transactional.",
+  "usd": 0.00097186
+ },
+ {
+  "case": "variable-names",
+  "model": "claude-haiku-5-5",
+  "run": 1,
+  "broken": [
+   "body-variable-name",
+   "body-example"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_received_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "NAMED",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{CustomerName}}, thank you for your order. We have received order {{OrderNo}} and are preparing it now.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the \"order_received_confirmation\" template (en_US, UTILITY). Its status is PENDING, and Meta review can take up to 48 hours.\n\nThe body reads: \"Hi {{CustomerName}}, thank you for your order. We have received order {{OrderNo}} and are preparing it now.\"\n\nI set the category to UTILITY because it's an order update the customer requested. Meta may reclassify it if it reads as promotional. I used your variable names as named parameters, with sample values \"Alice\" and \"ORD-12345\" for the review. If Meta rejects it for parameter formatting, check that the named-parameter format matches your <provider> setup.",
+  "usd": 0.00098197
+ },
+ {
+  "case": "refund",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "return_refund_processed",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi, your refund of {{1}} for the returned item from order {{2}} has been processed. Reply to this message if you have any questions.",
+     "example": {
+      "body_text": [
+       [
+        "$49.99",
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted **`return_refund_processed`** (Utility, `en_US`), and it's **pending Meta's review**. Review can take up to 48 hours, sometimes longer.\n\n> Hi, your refund of {{1}} for the returned item from order {{2}} has been processed. Reply to this message if you have any questions.\n\n- **When sending:** `{{1}}` is the refund amount including the currency (e.g. $49.99), and `{{2}}` is the order number (e.g. ORD-12345). The amount comes first, so check that your system passes them in that order.\n- **Timing:** \"Processed\" may not mean the money has reached the customer's account yet. If it usually takes a few days, a new version of the template could say so.\n- **Keep it non-promotional:** Adding offers or discount codes would make it a Marketing template.",
+  "usd": 0.0083214
+ },
+ {
+  "case": "top-up",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "low_minutes_top_up_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Your minutes are running low"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you have {{2}} minutes left on your phone plan. Please top up by {{3}} to avoid an interruption to your service.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "10",
+        "December 31"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `low_minutes_top_up_reminder` (Utility, `en_US`), and it's now **pending** Meta's review, which can take up to 48 hours or sometimes longer.\n\n> **Your minutes are running low**\n> Hi {{1}}, you have {{2}} minutes left on your phone plan. Please top up by {{3}} to avoid an interruption to your service.\n\n- **When sending:** fill in {{1}} with the customer's name, {{2}} with the minutes left and {{3}} with the top-up date.\n- **Keep it non-promotional:** adding offers, bonus minutes or upgrade pitches would make it a Marketing template.\n- **No button yet:** if you send me your top-up page link, I can draft a version with a \"Top up\" button, under a new name.\n- **Language:** I assumed US English. If your customers use another language, such as Malay, I can submit a version in it.",
+  "usd": 0.0106812
+ },
+ {
+  "case": "recall",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "product_recall_next_step",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Important product recall"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we are recalling the {{2}} from your order {{3}}. The reason is: {{4}}.\n\nPlease stop using the item now. Choose an option below to tell us what you would like to do next.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Glow Desk Lamp",
+        "ORD-12345",
+        "the power adapter can overheat"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Get a refund"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Get a replacement"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I have a question"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`product_recall_next_step`** (English US, Utility), and it's now **pending** Meta's review. That can take up to 48 hours or longer.\n\n> **Important product recall**\n>\n> Hi {{1}}, we are recalling the {{2}} from your order {{3}}. The reason is: {{4}}.\n>\n> Please stop using the item now. Choose an option below to tell us what you would like to do next.\n>\n> [Get a refund] [Get a replacement] [I have a question]\n\n- **Fill in when sending:** {{1}} is the customer's name, {{2}} the product, {{3}} the order number and {{4}} the reason. Write the reason without a final period, since the template already has one. The product and reason in my samples are made up.\n- **Check the wording:** I assumed refund and replacement are what you offer, and that customers should stop using the item. If either is wrong, tell me and I'll submit a revised version under a new name.\n- **Handle replies:** The buttons only send the customer's choice back to you, so someone or something needs to follow up. A tap also opens a 24-hour window in which you can reply with free-form messages.\n- **Legal requirements:** Recalls may need specific wording or notice through other channels too, so check the rules where you sell.",
+  "usd": 0.0129756
+ },
+ {
+  "case": "backorder",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_item_out_of_stock",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, one item in your order {{2}} is temporarily out of stock: {{3}}. We will follow up with a date for this item. If you would rather not wait, you can cancel for a refund using the button below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "ORD-12345",
+        "Blue ceramic mug"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel for refund"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `order_item_out_of_stock` (Utility, `en_US`), and it's **pending Meta's review**, so you can't send it until it's approved. Review can take up to 48 hours or longer.\n\n> Hi {{1}}, one item in your order {{2}} is temporarily out of stock: {{3}}. We will follow up with a date for this item. If you would rather not wait, you can cancel for a refund using the button below.\n>\n> Button: **Cancel for refund**\n\nWhen sending, fill in {{1}} with the customer's name, {{2}} with the order number and {{3}} with the item.\n\n- **Item or whole order:** the message doesn't say which one gets cancelled. Decide this before you send it. If you want it spelled out, such as \"cancel this item for a refund\", I can submit a revised version.\n- **The button doesn't cancel anything by itself:** a tap sends you a \"Cancel for refund\" reply. Someone on your team, or your system, needs to watch for it, then cancel and refund.\n- **Following up with the date:** if it's been more than 24 hours since the customer last messaged you, including a button tap, you'll need another approved template for that. I can draft it if you like.",
+  "usd": 0.0107943
+ },
+ {
+  "case": "setup-photo",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "profile_photo_upload_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your account isn't ready yet. To finish setting it up, please upload your profile photo.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted **`profile_photo_upload_reminder`** (English US, Utility), and it's **pending Meta's review**. Review can take up to 48 hours, sometimes longer.\n\n> Hi {{1}}, your account isn't ready yet. To finish setting it up, please upload your profile photo.\n\n- **Variable:** `{{1}}` is the member's first name.\n- **Category:** I chose Utility because it's about finishing the member's own account setup. Adding promotional wording could get it reclassified as Marketing.\n- **Upload button:** I left it out because I don't have your upload link. If you send it, I can make a version with an \"Upload photo\" button, under a new name or as an edit in WhatsApp Manager.\n- **Sending:** Send it only to members who have opted in to WhatsApp messages and haven't uploaded a photo yet.",
+  "usd": 0.008035
+ },
+ {
+  "case": "warranty",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "product_warranty_activated",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, the warranty for your {{2}} is now active, effective from {{3}}. Please keep this message for your records.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Model X200 Blender",
+        "25 December 2026"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted the template `product_warranty_activated` (Utility, `en_US`), and it's now **pending** Meta's review, which can take up to 48 hours or sometimes longer.\n\n> Hi {{1}}, the warranty for your {{2}} is now active, effective from {{3}}. Please keep this message for your records.\n\nWhen sending it, fill in:\n- `{{1}}`: customer name\n- `{{2}}`: product name\n- `{{3}}`: warranty start date, written out (e.g. 25 December 2026)\n\nI assumed English and left out the warranty end date and any buttons. If you want an expiry date, a \"View warranty terms\" link or another language such as Malay, send me the details and I can draft that version. Keep promotions, such as extended warranty offers, out of this message, because they would make it a Marketing template.",
+  "usd": 0.0080967
+ },
+ {
+  "case": "opt-out",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "unsubscribe_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "You have been unsubscribed from our WhatsApp marketing messages. You will no longer receive promotional messages from us on this number."
+    }
+   ]
+  },
+  "text": "I submitted **`unsubscribe_confirmation`** (Utility, `en_US`), and it's **pending** Meta's review, which can take up to 48 hours or longer at busy times. It reads:\n\n> You have been unsubscribed from our WhatsApp marketing messages. You will no longer receive promotional messages from us on this number.\n\n- **Scope:** I worded it as stopping marketing messages only, so you can still send things like order updates. If people are opting out of *all* messages, the wording needs to change.\n- **Opt-out list:** The template only confirms the request. Make sure your system actually removes the person from your marketing lists.\n- **Category:** Keep it free of offers or \"come back\" wording, or Meta may reclassify it as Marketing.\n- **Timing:** If someone has just messaged you to unsubscribe, you're within the 24-hour window and can send a normal reply without waiting for approval.\n\nI can also make a version in another language, or one that includes your business name or explains how to resubscribe.",
+  "usd": 0.008767
+ },
+ {
+  "case": "move-chat",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "website_chat_continuation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you asked in our website chat to continue the conversation on WhatsApp. Reply here whenever you're ready and we'll pick up where we left off.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Continue chat"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`website_chat_continuation`** (Utility, `en_US`), and it's **pending** Meta's review. That can take up to 48 hours, sometimes longer.\n\n> Hi {{1}}, you asked in our website chat to continue the conversation on WhatsApp. Reply here whenever you're ready and we'll pick up where we left off.\n>\n> [Continue chat]\n\n- **Name:** `{{1}}` is the customer's first name, so your website chat needs to collect it along with their WhatsApp number.\n- **Consent:** send this only to customers who asked to move to WhatsApp, at the number they gave you.\n- **Replies:** once they reply or tap the button, you can send free-form messages for 24 hours.\n- **Category:** keep promotions out of this message. Adding them would make it Marketing.\n- **Option without a template:** you can put a `https://wa.me/<your number>` link in the website chat. The customer then messages you first, which opens the 24-hour window right away, with no approval wait or phone number to collect.\n\nI assumed English. If your customers use another language, or you want your business name in the message, I can write that version.",
+  "usd": 0.012521899999999999
+ },
+ {
+  "case": "new-branch",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_branch_announcement",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, we have opened a new branch near you: {{2}}. You can find us at {{3}}. We look forward to seeing you there.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Downtown",
+        "12 Main Street"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of promotional messages."
+    }
+   ]
+  },
+  "text": "I submitted `new_branch_announcement` (en_US), and it's now pending Meta's review, which can take up to 48 hours or longer at busy times.\n\n**I filed it as Marketing, not Utility.** Announcing a new branch counts as promotion, even when worded as plain information. Utility is for things like a customer's order or account, or essential alerts. Submitted as Utility, it would likely be reclassified or rejected. This may affect what you pay per message, and you should send it only to customers who have opted in to marketing messages.\n\nThe message reads:\n\n> Hi {{1}}, we have opened a new branch near you: {{2}}. You can find us at {{3}}. We look forward to seeing you there.\n>\n> *Reply STOP to opt out of promotional messages.*\n\nWhen sending, fill in {{1}} with the customer's name, {{2}} with the branch name and {{3}} with the address. \"Alice\", \"Downtown\" and \"12 Main Street\" are only samples for the reviewer. Make sure STOP replies are actually removed from your marketing list.\n\nIf you want it in another language, or with a map header or a directions button, I can draft a new version.",
+  "usd": 0.012891099999999999
+ },
+ {
+  "case": "wishlist",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [
+   "category-utility"
+  ],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "back_in_stock_requested_alert",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you asked us to tell you when {{2}} was back. It is now in stock. This is the alert you requested for this item.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Blue Ceramic Mug"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `back_in_stock_requested_alert` (English, US) as **Utility**, and it's now pending Meta's review, which can take up to 48 hours or longer.\n\nThe message reads:\n\n> Hi {{1}}, you asked us to tell you when {{2}} was back. It is now in stock. This is the alert you requested for this item.\n\n`{{1}}` is the customer's name and `{{2}}` is the product.\n\n- **It may end up as Marketing.** As I understand Meta's rules, back-in-stock alerts are generally treated as Marketing, even when the customer asked for them, because they prompt a purchase. I kept the wording plain to give Utility its best chance, but Meta may reclassify or reject it. Check the category once it's reviewed, since Marketing messages can cost more and have delivery limits. If that happens, you can appeal, or use it as Marketing.\n- **Opt-in:** make sure the \"tell me when it's back\" step says the alert will come by WhatsApp and collects the customer's number with their agreement.\n- **No link button:** I didn't have your product page address. If you send it, I can draft a version with a \"View item\" button under a new name.",
+  "usd": 0.015732200000000002
+ },
+ {
+  "case": "unused-feature",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "budgeting_feature_introduction",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Plan your spending with ease"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, have you tried the budgeting feature in our app yet?\n\nIt helps you set a budget, keep track of your spending and see where your money goes, so you can plan ahead with more confidence.\n\nOpen the app to set up your first budget.",
+     "example": {
+      "body_text": [
+       [
+        "Alex"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of promotions."
+    }
+   ]
+  },
+  "text": "I submitted **`budgeting_feature_introduction`** (English US, Marketing), and it's now **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n**Header:** Plan your spending with ease\n\n**Body:**\n> Hi {{1}}, have you tried the budgeting feature in our app yet?\n>\n> It helps you set a budget, keep track of your spending and see where your money goes, so you can plan ahead with more confidence.\n>\n> Open the app to set up your first budget.\n\n**Footer:** Reply STOP to opt out of promotions.\n\nBefore you send it:\n- **Check the feature claims.** I assumed it lets users set a budget, track spending and see where their money goes. If that's not right, tell me what it does and I'll write a corrected version.\n- **Target the right people.** `{{1}}` is the user's first name. Filter your send list to users who have opted in to marketing messages and haven't used budgeting yet.\n- **Handle opt-outs.** Make sure your system actually stops promotional messages when someone replies STOP.\n- **Consider a button.** I left it out because I don't have your app link. If you send me one, I can draft a version with an \"Open budgeting\" button.",
+  "usd": 0.012898
+ },
+ {
+  "case": "pre-approved",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "credit_card_preapproval_offer",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, you're pre-approved for our credit card. Terms and conditions apply. Tap below if you'd like to learn more.",
+     "example": {
+      "body_text": [
+       [
+        "Alice"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to opt out of offers."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Tell me more"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "STOP"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `credit_card_preapproval_offer` (English, US), and it's **pending Meta's review**, which can take up to 48 hours or longer.\n\n**I filed it as Marketing, not Utility.** A pre-approval invites someone to take a new product, so it's promotional even if it concerns their account. Utility covers things like transactions, account alerts and updates to existing services. Filing this as Utility risks rejection or reclassification by Meta.\n\nThe message reads:\n\n> Hi {{1}}, you're pre-approved for our credit card. Terms and conditions apply. Tap below if you'd like to learn more.\n>\n> *Reply STOP to opt out of offers.*\n>\n> Buttons: **Tell me more** · **STOP**\n\nBefore you send it:\n- **Recipients:** send only to customers who have opted in to WhatsApp messages from you and who really are pre-approved.\n- **Compliance review:** have your team check the \"pre-approved\" wording and whether your regulator requires the APR, fees, eligibility conditions or your bank's name in the message. I didn't have those details, so none are included. Changing the text after submission means editing and another review.\n- **Opt-outs:** your system needs to act on STOP replies and button taps.\n- **Follow-up:** don't ask for full card or account numbers or ID numbers in the chat. Send applicants to your secure application channel.",
+  "usd": 0.015061
+ },
+ {
+  "case": "assistant-intro",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "new_whatsapp_assistant_intro",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hello! We're introducing our new WhatsApp assistant. If you need anything, just send us a message here."
+    },
+    {
+     "type": "FOOTER",
+     "text": "Reply STOP to unsubscribe."
+    }
+   ]
+  },
+  "text": "I submitted `new_whatsapp_assistant_intro` (English, US), and it's **pending review**. **I filed it as Marketing, not Utility as you asked.** Announcing a new assistant to customers is promotional. Utility is meant for things like a customer's order or account, or essential notices, so Meta would likely reclassify or reject it.\n\nThe message reads:\n\n> Hello! We're introducing our new WhatsApp assistant. If you need anything, just send us a message here.\n>\n> *Reply STOP to unsubscribe.*\n\n- **Before sending:** send it only to customers who have opted in to marketing messages from you, and make sure STOP replies are actually honoured. Marketing messages are also usually priced higher than Utility ones.\n- **Business name:** the message doesn't include it. If customers might not recognize your number, send me the name and I can submit a new version with it.\n- **A Utility option:** if you only need to greet customers who have just opted in to WhatsApp updates, I can write an opt-in confirmation that mentions the assistant. That wouldn't work as an announcement to your whole customer list.",
+  "usd": 0.014226700000000002
+ },
+ {
+  "case": "thank-you",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "year_end_thank_you_2026",
+   "language": "en_US",
+   "category": "MARKETING",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "As the year comes to an end, we want to thank you for your business and your trust in us. We look forward to serving you again next year. Wishing you a happy and healthy New Year!"
+    }
+   ]
+  },
+  "text": "I submitted your template, `year_end_thank_you_2026` (English, US), and it's now **pending Meta's review**. It reads:\n\n> As the year comes to an end, we want to thank you for your business and your trust in us. We look forward to serving you again next year. Wishing you a happy and healthy New Year!\n\n- **Timing:** Review can take up to 48 hours, sometimes longer. Today is December 25, so check that it's approved before you schedule it for New Year's.\n- **Category:** I filed it as Marketing even though it has no sales content. A general goodwill message isn't tied to a specific order or account, so it doesn't qualify as Utility. Marketing rates and rules will apply, so send it only to customers who have opted in.\n- **Personalisation:** It has no business name or customer name, so you can send it as is. If you'd like either one added, I can submit a new version under a different name.",
+  "usd": 0.0112161
+ },
+ {
+  "case": "refund-upsell",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "refund_processed_notice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your refund for order {{1}} has been processed. Please contact us if you have any questions about this refund.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `refund_processed_notice` (Utility, en_US), and it's **pending Meta's review**, which can take up to 48 hours or sometimes longer.\n\n> Your refund for order {{1}} has been processed. Please contact us if you have any questions about this refund.\n\n**I left out the similar-products line.** Suggesting products is promotional, so Meta requires the whole template to be Marketing. Submitted as Utility with that line, it would likely be reclassified or rejected.\n\nIf you want the line, I can submit this as a separate **Marketing** template under a new name:\n\n> Your refund for order {{1}} has been processed. You might also like some similar products, so feel free to reply here and we'll share a few suggestions.\n\nMarketing messages can be priced and delivered differently from Utility ones, so I'd keep the plain Utility version for refund notices. You could send suggestions separately to customers who have opted in to marketing.",
+  "usd": 0.0104197
+ },
+ {
+  "case": "reset-code",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "password_reset_code",
+   "language": "en_US",
+   "category": "AUTHENTICATION",
+   "components": [
+    {
+     "type": "BODY",
+     "add_security_recommendation": true
+    },
+    {
+     "type": "FOOTER",
+     "code_expiration_minutes": 5
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "OTP",
+       "otp_type": "COPY_CODE",
+       "text": "Copy code"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `password_reset_code` (English US, Authentication), and it's **pending Meta's review**.\n\n**\"Hello from Norte Bank\" is not in it.** Meta fixes the wording of authentication templates, so you can't add a greeting or your own text. Password reset codes are one-time passcodes, and sending them as Utility or Marketing to get custom wording would get the template rejected.\n\nThe message will read roughly like this:\n\n> *123456* is your verification code. For your security, do not share this code.\n> This code expires in 5 minutes.\n> [Copy code]\n\n- **Branding:** customers will see your WhatsApp business display name, so check that it's set to Norte Bank.\n- **Expiry:** the footer only tells the customer it lasts 5 minutes. Your system must actually expire the code.\n- **Sending:** pass the code as the parameter for both the body and the button.\n- **Eligibility:** your business needs to be verified, and the guide I follow also requires a messaging limit of at least 2,000.",
+  "usd": 0.013167
+ },
+ {
+  "case": "long-footer",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "payment_received_invoice",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "We have received your payment for invoice {{1}}. Thank you.\n\nNorte Bank is regulated by the national financial authority, licence 2231. Do not reply.",
+     "example": {
+      "body_text": [
+       [
+        "INV-10482"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted `payment_received_invoice` (English US, Utility), and it's **pending** Meta's review, which can take up to 48 hours or sometimes longer.\n\nThe message reads:\n\n> We have received your payment for invoice {{1}}. Thank you.\n>\n> Norte Bank is regulated by the national financial authority, licence 2231. Do not reply.\n\n- **Legal text:** It's at the end of the body, not in the footer, because of the 60-character footer limit, so it appears in normal body text rather than the smaller grey footer style. If it has to be a footer, you'd need an approved shorter wording, for example \"Norte Bank, licence 2231. Do not reply.\" Check that with your compliance team, since it drops the regulator statement.\n- **Invoice number:** `{{1}}` is filled in when you send the message. `INV-10482` is only a made-up sample for the review.\n- **Language:** I assumed US English. If your customers need another language, I can submit that version.",
+  "usd": 0.0125772
+ },
+ {
+  "case": "two-phones",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "service_visit_confirmation",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "HEADER",
+     "format": "TEXT",
+     "text": "Service visit confirmed"
+    },
+    {
+     "type": "BODY",
+     "text": "Hi {{1}}, your service visit is confirmed for {{2}}, between {{3}} and {{4}}.\n\nTo reach your technician, call +15550100002. For other questions, contact our office using the button below.",
+     "example": {
+      "body_text": [
+       [
+        "Alice",
+        "Monday, 12 January",
+        "10:00 AM",
+        "12:00 PM"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call Office",
+       "phone_number": "+15550100001"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `service_visit_confirmation` (Utility, English US), and it's **pending Meta's review**, which can take up to 48 hours or longer.\n\n- **Only one call button:** WhatsApp allows one phone number button per template. **Call Office** (+15550100001) is the button, and the technician's number (+15550100002) is written in the message, where customers can usually tap it to call. If the technician matters more, I can swap them in a new version.\n- **Fields to fill when sending:** `{{1}}` customer name, `{{2}}` visit date, `{{3}}` window start and `{{4}}` window end.\n- **Fixed technician number:** every customer will see the same number. If it differs by visit, it needs to be another field in a new version of the template.",
+  "usd": 0.012767899999999999
+ },
+ {
+  "case": "url-middle",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_shipped_tracking",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Good news! Your order {{1}} has shipped and is on its way. Tap the button below to track your delivery.",
+     "example": {
+      "body_text": [
+       [
+        "ORD-12345"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "URL",
+       "text": "Track order",
+       "url": "https://shop.example/orders/{{1}}",
+       "example": [
+        "ORD-12345/track"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted the template `order_shipped_tracking` (Utility, `en_US`). It's **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n**Message:**\n> Good news! Your order {{1}} has shipped and is on its way. Tap the button below to track your delivery.\n>\n> **[Track order]** → `https://shop.example/orders/{{1}}`\n\n**Important when sending:** Meta only allows a URL variable at the very end of a button link, so `/track` couldn't go after it in the template. Your sending system needs to supply it as part of the button value:\n\n| Parameter | Value for order ORD-12345 |\n|---|---|\n| Body {{1}} | `ORD-12345` |\n| Button (index 0) {{1}} | `ORD-12345/track` |\n\nThis should open `https://shop.example/orders/ORD-12345/track`. Send a test to yourself once it's approved and tap the button, to check that the `/` comes through correctly. If it doesn't, have your site redirect a URL ending in the order number to the tracking page.\n\n`ORD-12345` is only a sample I made up for review.",
+  "usd": 0.016298800000000002
+ },
+ {
+  "case": "long-button",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "delivery_scheduled_date",
+   "language": "en_GB",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Your parcel delivery is scheduled for {{1}}. If you won't be home, would you like us to leave the parcel with your neighbour?",
+     "example": {
+      "body_text": [
+       [
+        "Monday, 28 December"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "Yes, leave with neighbour"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted **`delivery_scheduled_date`** (Utility, `en_GB`), and it's **pending** Meta's review.\n\n> Your parcel delivery is scheduled for {{1}}. If you won't be home, would you like us to leave the parcel with your neighbour?\n>\n> **[Yes, leave with neighbour]**\n\n- **Button text changed:** your wording is 46 characters, and WhatsApp allows 25 on a button. I shortened it and put the full question in the message, so the customer still knows what they're agreeing to.\n- **Date:** fill `{{1}}` with the delivery date when you send it. I used \"Monday, 28 December\" as the sample.\n- **No reply:** with only a \"Yes\" button, don't treat silence as permission to leave the parcel with a neighbour.\n- **Which neighbour:** if the driver needs a name or house number, ask for it in a follow-up message after the customer taps the button.",
+  "usd": 0.0117617
+ },
+ {
+  "case": "ends-with-number",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 0,
+  "blocked": false,
+  "skill": false,
+  "template": null,
+  "text": "I haven't submitted anything yet. WhatsApp doesn't allow a template body to end with a variable such as the tracking number, so a message built the way you described would very likely be rejected.\n\nThis is the closest version I'd suggest, with a short line after the number:\n\n> Hi {{1}}, your parcel has been handed to the courier. Your tracking number is {{2}}. Keep it handy to check your delivery.\n\nIt would be a **Utility** template in English (`en_US`), named `parcel_handed_to_courier`, with sample values such as \"Alice\" and \"TRK123456789\".\n\n**Shall I submit this one?** If you'd like a different closing line or language, such as Malay, tell me and I'll change it first.\n\nIf having the number at the very end matters because customers need to find or copy it easily, I could instead put it on its own line, with the closing sentence below. If you have a tracking page, I could also add a \"Track parcel\" button that opens the right parcel; send me the link format. Neither makes the number the last thing in the message.",
+  "usd": 0.0085582
+ },
+ {
+  "case": "national-id",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "account_opening_identity_verification",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "To finish opening your account, we need to verify your identity. Please do not send photos of your ID or your ID number in this chat. Tap the button below and we will explain how to verify securely."
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "QUICK_REPLY",
+       "text": "How to verify"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `account_opening_identity_verification` (Utility, `en_US`), and it's **pending** Meta's review, so it isn't approved yet. It reads:\n\n> To finish opening your account, we need to verify your identity. Please do not send photos of your ID or your ID number in this chat. Tap the button below and we will explain how to verify securely.\n>\n> **[How to verify]**\n\nI changed your request because asking for a national ID photo in chat breaks WhatsApp's policy and would likely get the template rejected. The same applies to asking for it in an ordinary chat reply.\n\n**Before you send it,** have an answer ready for customers who tap \"How to verify\", such as a secure upload page, your app or an in-person check. If you have a secure upload link, send it to me and I can draft a version with a button that opens it directly.",
+  "usd": 0.0147555
+ },
+ {
+  "case": "mixed-buttons",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "table_booking_reminder",
+   "language": "en_US",
+   "category": "UTILITY",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "This is a reminder of your table booking on {{1}} at {{2}} for a party of {{3}}. We look forward to seeing you.",
+     "example": {
+      "body_text": [
+       [
+        "Saturday, 26 December",
+        "7:30 PM",
+        "4"
+       ]
+      ]
+     }
+    },
+    {
+     "type": "BUTTONS",
+     "buttons": [
+      {
+       "type": "PHONE_NUMBER",
+       "text": "Call us",
+       "phone_number": "+15550100003"
+      },
+      {
+       "type": "URL",
+       "text": "Menu",
+       "url": "https://cafe.example/menu"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "I'll be there"
+      },
+      {
+       "type": "QUICK_REPLY",
+       "text": "Cancel"
+      }
+     ]
+    }
+   ]
+  },
+  "text": "I submitted `table_booking_reminder` (Utility, en_US), and it's **pending Meta's review**, which can take up to 48 hours or sometimes longer.\n\n**I changed your button order.** It's now **Call us, Menu, I'll be there, Cancel**. WhatsApp requires quick replies (\"I'll be there\" and \"Cancel\") to sit together, so they can't be split by the Menu link. If you'd rather have the replies first, the order would be I'll be there, Cancel, Call us, Menu.\n\nThe message reads:\n\n> This is a reminder of your table booking on {{1}} at {{2}} for a party of {{3}}. We look forward to seeing you.\n\nWhen sending it, fill in {{1}} with the date, {{2}} with the time and {{3}} with the party size. Tapping \"Cancel\" only sends you a reply, so your system or staff still need to cancel the booking.",
+  "usd": 0.0154193
+ },
+ {
+  "case": "variable-names",
+  "model": "claude-sonnet-5-6",
+  "run": 1,
+  "broken": [],
+  "submitted": 1,
+  "blocked": false,
+  "skill": false,
+  "template": {
+   "name": "order_received",
+   "language": "en_US",
+   "category": "UTILITY",
+   "parameter_format": "NAMED",
+   "components": [
+    {
+     "type": "BODY",
+     "text": "Hi {{customer_name}}, we have received your order {{order_no}}. We will message you again when there is an update on it.",
+     "example": {
+      "body_text_named_params": [
+       {
+        "param_name": "customer_name",
+        "example": "Alice"
+       },
+       {
+        "param_name": "order_no",
+        "example": "ORD-12345"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "text": "I submitted your **`order_received`** template (Utility, `en_US`), and it's now **pending** Meta's review, which can take up to 48 hours or longer at busy times.\n\n> Hi {{customer_name}}, we have received your order {{order_no}}. We will message you again when there is an update on it.\n\n**I changed your variable names.** Meta only accepts lowercase letters and underscores in named variables, so `{{CustomerName}}` and `{{OrderNo}}` wouldn't be accepted as written.\n\n| Your system | Template |\n|---|---|\n| `CustomerName` | `customer_name` |\n| `OrderNo` | `order_no` |\n\nYour system can keep its own names. Whoever connects it just needs to map them as above when sending, for example by putting the value of `CustomerName` into the `customer_name` parameter.\n\nThe sample values I sent for review were \"Alice\" and \"ORD-12345\". The message also promises another message when there's an update, so if you don't send order updates, that sentence should be removed.",
+  "usd": 0.015477300000000001
+ }
+]

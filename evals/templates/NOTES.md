@@ -5,3 +5,8 @@
   fix. The first scoring marked that as a failure.
 
 The holdout requests were written and committed before the skill and the hook existed.
+
+# Edits to the raw results
+
+- `holdout-plugin.json`: one example shop name contained a person's name. It now reads "Example Store". The grade
+  didn't depend on it.
