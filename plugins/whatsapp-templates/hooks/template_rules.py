@@ -2,7 +2,6 @@
 import re
 
 VAR = re.compile(r"\{\{([^{}]*)\}\}")
-EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF]")
 
 
 def variables(text):
@@ -13,6 +12,8 @@ def readable(t):
     """True when the parts lint() walks have the types Meta's API uses."""
     comps = t.get("components")
     if not isinstance(comps, list) or not all(isinstance(c, dict) for c in comps):
+        return False
+    if not all(isinstance(c.get("text"), (str, type(None))) for c in comps):
         return False
     buttons = [c.get("buttons") for c in comps if c.get("buttons") is not None]
     return all(isinstance(b, list) and all(isinstance(x, dict) for x in b) for b in buttons)
@@ -32,10 +33,11 @@ def lint(t):
     # overview: names are lowercase alphanumeric and underscores
     if not re.fullmatch(r"[a-z0-9_]{1,512}", str(t.get("name", ""))):
         out.append("name")
-    if not t.get("language"):
+    if not (t.get("language") or t.get("languages")):
         out.append("language-missing")
-    # components: body is the only required component; one of each
-    if len(comps.get("BODY", [])) != 1:
+    # components: body is the only required component; one of each. Some tools can't take the preset
+    # authentication body, so there it may be left out.
+    if len(comps.get("BODY", [])) not in ((0, 1) if cat == "AUTHENTICATION" else (1,)):
         out.append("body-count")
     for k in ("HEADER", "FOOTER", "BUTTONS"):
         if len(comps.get(k, [])) > 1:
@@ -47,7 +49,7 @@ def lint(t):
     btext, htext, ftext = (str(x.get("text") or "") for x in (body, header, footer))
 
     if cat == "AUTHENTICATION":
-        # template-categorization: OTP button; no URLs, media or emoji
+        # template-categorization: OTP button; no URLs or media
         # authentication-templates: preset, non-customizable text
         if btext or htext or ftext:
             out.append("auth-custom-text")
@@ -58,7 +60,7 @@ def lint(t):
         if header.get("format") and str(header["format"]).upper() != "TEXT":
             out.append("auth-media")
         minutes = footer.get("code_expiration_minutes")
-        if isinstance(minutes, int) and not 1 <= minutes <= 90:
+        if minutes is not None and not (str(minutes).isdecimal() and 1 <= int(minutes) <= 90):
             out.append("auth-expiry")
         return out
 
@@ -101,15 +103,15 @@ def lint(t):
                 out.append(f"{where}-variable-name")
             if str(t.get("parameter_format", "")).upper() != "NAMED":
                 out.append("parameter-format-missing")
-        # template-review: parameters must be sequential
-        elif [int(n) for n in uniq] != list(range(1, len(uniq) + 1)):
+        # template-review: parameters must be sequential. Order in the text can differ, as in translations.
+        elif sorted(int(n) for n in uniq) != list(range(1, len(uniq) + 1)):
             out.append(f"{where}-sequence")
         # Some servers take plain values for named variables too, so accept either key.
         v = (ex.get(f"{key}_named_params") if named else None) or ex.get(key)
         rows = v if isinstance(v, list) and v and all(isinstance(r, list) for r in v) else [v]
         # The carousel pages show a plain string for a single variable.
         rows = [[r] if isinstance(r, str) else r for r in rows]
-        if not all(isinstance(r, list) and len(r) in (len(uniq), len(names)) for r in rows):
+        if not all(isinstance(r, list) and len(r) in (len(uniq), len(names)) and all(r) for r in rows):
             out.append(f"{where}-example")
 
     kinds = [str(b.get("type", "")).upper() for b in buttons]
@@ -126,6 +128,8 @@ def lint(t):
         out.append("button-text-length")
     if any(k in ("QUICK_REPLY", "URL", "PHONE_NUMBER") and not str(b.get("text") or "").strip() for k, b in zip(kinds, buttons)):
         out.append("button-text-missing")
+    if any(k == "URL" and not b.get("url") or k == "PHONE_NUMBER" and not b.get("phone_number") for k, b in zip(kinds, buttons)):
+        out.append("button-target-missing")
     if "OTP" in kinds:
         out.append("otp-outside-authentication")
     for b in buttons:
@@ -150,7 +154,7 @@ FIX = {
     "header-count": "Use at most one HEADER component.",
     "footer-count": "Use at most one FOOTER component.",
     "buttons-count": "Put every button in a single BUTTONS component.",
-    "auth-custom-text": "Meta writes the text of authentication templates. Remove your own text. The BODY takes only add_security_recommendation, and the FOOTER only code_expiration_minutes.",
+    "auth-custom-text": "Meta writes the text of authentication templates. Remove your own text. If the tool accepts them, use add_security_recommendation in the BODY and code_expiration_minutes in the FOOTER. If it does not, leave the BODY and FOOTER out.",
     "auth-no-otp-button": "Add an OTP button, for example otp_type COPY_CODE.",
     "auth-url": "Authentication templates can't contain links.",
     "body-text-missing": "The BODY needs text.",
@@ -163,13 +167,13 @@ FIX = {
     "body-ends-with-variable": "The body can't end with a variable. Put text after it.",
     "body-braces": "Fix the braces in the body. Write variables as {{1}}.",
     "header-braces": "Fix the braces in the header. Write variables as {{1}}.",
-    "body-sequence": "Number the body variables 1, 2, 3 with no gaps.",
+    "body-sequence": "Number the body variables from 1 with no gaps.",
     "header-sequence": "The header variable must be {{1}}.",
-    "body-variable-name": "Named variables take only lowercase letters and underscores, such as {{order_number}}.",
-    "header-variable-name": "Named variables take only lowercase letters and underscores, such as {{order_number}}.",
+    "body-variable-name": "Named variables take only lowercase letters, digits and underscores, such as {{order_number}}.",
+    "header-variable-name": "Named variables take only lowercase letters, digits and underscores, such as {{order_number}}.",
     "parameter-format-missing": "Set parameter_format to NAMED when you use named variables.",
-    "body-example": "Give one example value for each body variable: example.body_text for numbered variables, example.body_text_named_params for named ones.",
-    "header-example": "Give an example value for the header variable: example.header_text, or example.header_text_named_params for a named one.",
+    "body-example": "Give one example value for each body variable: example.body_text for numbered variables, example.body_text_named_params for named ones. If the tool does not accept named params, put the values in example.body_text.",
+    "header-example": "Give an example value for the header variable: example.header_text, or example.header_text_named_params for a named one. If the tool does not accept named params, put the value in example.header_text.",
     "buttons-total": "Use at most 10 buttons.",
     "buttons-url": "Use at most 2 URL buttons.",
     "buttons-phone_number": "Use at most 1 phone number button.",
@@ -178,6 +182,7 @@ FIX = {
     "button-text-length": "Shorten the button text to 40 characters.",
     "button-url-variable": "A button URL takes one variable, at the very end of the URL. Don't rearrange the user's link, because the new address may not exist. Ask for a link that ends with the value.",
     "button-url-length": "Shorten the button URL to 2000 characters.",
+    "button-target-missing": "Give each URL button a url and each phone button a phone_number.",
     "button-text-missing": "Give every button a text label.",
     "copy-code-length": "Shorten the copy code example to 20 characters.",
     "otp-outside-authentication": "OTP buttons are only for AUTHENTICATION templates.",

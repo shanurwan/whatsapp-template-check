@@ -5,31 +5,43 @@ If the check itself fails, it denies the call too. An unchecked template should 
 import json, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+TYPES = ("HEADER", "BODY", "FOOTER", "BUTTONS")
 
 
-def templates_in(value, depth=0):
-    """Servers wrap the template differently, so find every object that has components."""
-    if depth > 6:
-        return
-    if isinstance(value, str) and "components" in value:
+def templates_in(value):
+    """Servers wrap the template differently, so find every WhatsApp template at any depth."""
+    if isinstance(value, str) and "components" in value and value.lstrip()[:1] in ("{", "[", '"'):
         try:
             value = json.loads(value)
         except ValueError:
+            yield {}  # meant to be a template, but not readable
             return
-    if isinstance(value, dict):
-        if "components" in value:
-            t = dict(value)
-            if isinstance(t["components"], str):
-                try:
-                    t["components"] = json.loads(t["components"])
-                except ValueError:
-                    pass
+        yield from templates_in(value)
+    elif isinstance(value, list):
+        for v in value:
+            yield from templates_in(v)
+    elif isinstance(value, dict):
+        t = dict(value)
+        if isinstance(t.get("components"), str):
+            try:
+                t["components"] = json.loads(t["components"])
+            except ValueError:
+                pass
+        if is_whatsapp(t):
             yield t
-            return
-        value = list(value.values())
-    if isinstance(value, (list, str)):
-        for v in value if isinstance(value, list) else [value] if depth < 6 and "components" in value else []:
-            yield from templates_in(v, depth + 1)
+        else:
+            for v in value.values():
+                yield from templates_in(v)
+
+
+def is_whatsapp(t):
+    """Other products have templates too, so look for fields that WhatsApp templates use."""
+    if t.get("library_template_name"):
+        return False  # Meta wrote the text
+    comps = t.get("components")
+    known = isinstance(comps, list) and any(isinstance(c, dict) and str(c.get("type")).upper() in TYPES for c in comps)
+    category = str(t.get("category")).upper() in ("MARKETING", "UTILITY", "AUTHENTICATION")
+    return known or category and any(k in t for k in ("language", "languages", "components"))
 
 
 def deny(reason):

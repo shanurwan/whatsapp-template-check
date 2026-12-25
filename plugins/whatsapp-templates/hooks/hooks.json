@@ -1,1 +1,1 @@
-{"hooks": {"PreToolUse": [{"matcher": "mcp__.*[Cc]reate[-_]?([Mm]essage[-_]?|[Ww]hats[Aa]pp[-_]?)?[Tt]emplate.*", "hooks": [{"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\"", "timeout": 10}]}]}}
+{"hooks": {"PreToolUse": [{"matcher": "mcp__.*([Cc][Rr][Ee][Aa][Tt][Ee]|[Uu][Pp][Ss][Ee][Rr][Tt]).*[Tt][Ee][Mm][Pp][Ll][Aa][Tt][Ee].*", "hooks": [{"type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run.sh\"", "timeout": 10, "onFailure": "block"}]}]}}

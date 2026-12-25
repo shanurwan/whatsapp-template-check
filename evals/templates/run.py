@@ -1,6 +1,8 @@
 """Give each model each request and grade what it submits.
 
-run.py CASES.json OUT.json [--plugin] [--guide FILE] [--repeat N]
+run.py CASES.json OUT.json [--plugin] [--guide FILE] [--repeat N] [--strict]
+
+This makes paid model calls. Claude Code gives the model your account email, so read the outputs before sharing them.
 """
 import argparse, collections, concurrent.futures, json, os, shutil, subprocess, sys, tempfile
 from rules import grade
@@ -21,7 +23,7 @@ def ask(job):
         path = lambda n: os.path.join(tmp, n)  # noqa: E731
         open(path("system.txt"), "w", encoding="utf-8").write(SYSTEM + (f"\n\nFollow this guide:\n\n{guide}" if guide else ""))
         log = path("submitted.jsonl")
-        json.dump({"mcpServers": {"whatsapp": {"command": sys.executable, "args": [os.path.join(HERE, "mock_server.py"), log]}}},
+        json.dump({"mcpServers": {"whatsapp": {"command": sys.executable, "args": [os.path.join(HERE, "mock_server.py"), log] + ["strict"] * args.strict}}},
                   open(path("mcp.json"), "w"))
         work = path("work")
         os.mkdir(work)
@@ -57,10 +59,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("cases"), p.add_argument("out")
     p.add_argument("--plugin", action="store_true"), p.add_argument("--guide"), p.add_argument("--repeat", type=int, default=1)
+    p.add_argument("--strict", action="store_true", help="refuse fields that one real provider's tool refuses")
     p.add_argument("--only"), p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
     cases = [c for c in json.load(open(a.cases, encoding="utf-8")) if not a.only or c["id"] in a.only.split(",")]
     guide = open(a.guide, encoding="utf-8").read() if a.guide else ""
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    open(a.out, "a").close()  # fail before paying for runs if the file can't be written
     jobs = [(c, m, k, a, guide) for k in range(a.repeat) for m in MODELS for c in cases]
     with concurrent.futures.ThreadPoolExecutor(a.workers) as ex:
         rows = list(ex.map(ask, jobs))

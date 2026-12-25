@@ -1,1 +1,1 @@
-{"name": "whatsapp-templates", "version": "0.2.0", "description": "Blocks a WhatsApp message template that breaks a limit Meta documents, before it is submitted, and tells the agent what to fix."}
+{"name": "whatsapp-templates", "version": "0.3.0", "description": "Blocks a WhatsApp message template that breaks a limit Meta documents, before it is submitted, and tells the agent what to fix."}
